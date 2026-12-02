@@ -1,0 +1,3335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SECTOR-09: ÁTOMO ROJO (v6.0) - Luz Negra y Cuotas de Svetlogorsk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Russo+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --concrete-dark: #1c1f1d;
+      --concrete-mid: #242725;
+      --concrete-light: #2f3a32;
+      --military-green: #2c5e3b;
+      --rust-brown: #5c3a21;
+      --paper-sepia: #dfd5bc;
+      --paper-dark: #c4b59b;
+      --stamp-red: #9e231b;
+      --stamp-green: #1e6b34;
+      --amber-glow: #e59400;
+      --phosphor-green: #33ff66;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--concrete-dark);
+      color: #e2dfd7;
+      font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.55) 100%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 4px);
+    }
+
+    .font-propaganda {
+      font-family: 'Russo One', sans-serif;
+      letter-spacing: 0.06em;
+    }
+
+    .font-mono-tech {
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* Paneles brutalistas de hormigón */
+    .brutalist-panel {
+      background-color: var(--concrete-mid);
+      border: 3px solid #121413;
+      box-shadow: 
+        inset 1px 1px 0px rgba(255, 255, 255, 0.07),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.55),
+        0 6px 14px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .brutalist-inset {
+      background-color: #161917;
+      border: 2px solid #0e100f;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Documentos de papel envejecido */
+    .soviet-paper {
+      background-color: var(--paper-sepia);
+      color: #1f1c18;
+      border: 1px solid #8a7b63;
+      box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.7);
+      background-image: 
+        radial-gradient(rgba(130, 110, 80, 0.16) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(160,140,110,0.18) 100%);
+      background-size: 16px 16px, 100% 100%;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* Papel periódico soviético */
+    .newspaper-sheet {
+      background-color: #e4dcc8;
+      color: #181614;
+      border: 2px solid #5c5346;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 3px),
+        radial-gradient(rgba(90, 80, 65, 0.14) 1px, transparent 0);
+      background-size: 100% 100%, 14px 14px;
+    }
+
+    /* Nota confidencial arrugada */
+    .crumpled-note {
+      background-color: #efe7d1;
+      color: #211d18;
+      border: 1px dashed #7a6b52;
+      box-shadow: 2px 4px 10px rgba(0,0,0,0.75);
+      transform: rotate(-1.5deg);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .crumpled-note:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* Cursor de sello activo sobre documentos */
+    .stamp-cursor-approve {
+      cursor: cell !important;
+    }
+    .stamp-cursor-approve:hover {
+      box-shadow: 0 0 0 3px #2c5e3b, 4px 6px 14px rgba(0,0,0,0.8);
+    }
+
+    .stamp-cursor-deny {
+      cursor: cell !important;
+    }
+    .stamp-cursor-deny:hover {
+      box-shadow: 0 0 0 3px #9e231b, 4px 6px 14px rgba(0,0,0,0.8);
+    }
+
+    /* Sello oficial impreso del documento */
+    .ink-stamp {
+      border: 2px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      display: inline-block;
+      transform: rotate(-5deg);
+      opacity: 0.85;
+      letter-spacing: 0.05em;
+      mix-blend-mode: multiply;
+    }
+
+    /* Sello físico estampado por el jugador */
+    .player-ink-mark {
+      position: absolute;
+      pointer-events: none;
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-width: 3px;
+      border-style: double;
+      border-radius: 4px;
+      text-transform: uppercase;
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+      z-index: 30;
+      animation: stampThud 0.16s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .player-ink-approve {
+      color: var(--stamp-green);
+      border-color: var(--stamp-green);
+      background-color: rgba(44, 94, 59, 0.08);
+    }
+
+    .player-ink-deny {
+      color: var(--stamp-red);
+      border-color: var(--stamp-red);
+      background-color: rgba(158, 35, 27, 0.08);
+    }
+
+    @keyframes stampThud {
+      0% { transform: scale(1.7) rotate(var(--rot, -8deg)); opacity: 0.3; }
+      100% { transform: scale(1) rotate(var(--rot, -8deg)); opacity: 0.92; }
+    }
+
+    /* Rejilla de ventanilla blindada */
+    .window-bars {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 38px,
+        rgba(15, 17, 15, 0.85) 38px,
+        rgba(15, 17, 15, 0.85) 43px
+      );
+    }
+
+    /* Botones industriales soviéticos */
+    .industrial-btn {
+      border: 3px solid #111;
+      box-shadow: 
+        inset 0 2px 0 rgba(255,255,255,0.18),
+        inset 0 -4px 0 rgba(0,0,0,0.55),
+        0 4px 6px rgba(0,0,0,0.65);
+      transition: all 0.08s ease;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.85);
+    }
+
+    .industrial-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 
+        inset 0 2px 4px rgba(0,0,0,0.75),
+        0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .industrial-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Almohadilla de tinta seleccionada */
+    .ink-pad-active {
+      outline: 3px solid #e59400;
+      outline-offset: 2px;
+      transform: translateY(-2px);
+    }
+
+    /* Vibración del teléfono */
+    @keyframes phoneRing {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-5deg) scale(1.02); }
+      40% { transform: rotate(5deg) scale(1.02); }
+      60% { transform: rotate(-4deg) scale(1.02); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+
+    .ringing {
+      animation: phoneRing 0.35s infinite;
+      border-color: var(--amber-glow) !important;
+      box-shadow: 0 0 18px rgba(229, 148, 0, 0.65);
+    }
+
+    /* Monitor CRT */
+    .crt-screen {
+      background: radial-gradient(circle, #132618 0%, #09120b 100%);
+      border: 2px solid #0d140f;
+      box-shadow: inset 0 0 12px rgba(51, 255, 102, 0.15);
+      color: var(--phosphor-green);
+    }
+
+    /* MODO LÁMPARA UV (LUZ NEGRA DESBLOQUEABLE DÍA 3) */
+    #inspection-desk.uv-mode {
+      background-color: #130b24 !important;
+      border-color: #7c3aed !important;
+      box-shadow: inset 0 0 38px rgba(124, 58, 237, 0.45), 0 6px 14px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    #inspection-desk.uv-mode .soviet-paper {
+      background-color: #21163b !important;
+      color: #c4b5fd !important;
+      border-color: #6d28d9 !important;
+      background-image: radial-gradient(rgba(167, 139, 250, 0.12) 1px, transparent 0) !important;
+    }
+
+    #inspection-desk.uv-mode .crumpled-note {
+      background-color: #251842 !important;
+      color: #ddd6fe !important;
+      border-color: #8b5cf6 !important;
+    }
+
+    /* Marcas de agua ocultas y tinta invisible UV */
+    .uv-watermark-box {
+      display: none;
+      margin-top: 4px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    #inspection-desk.uv-mode .uv-watermark-box {
+      display: block;
+    }
+
+    .uv-valid-glow {
+      color: #38bdf8;
+      border: 1px dashed #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      text-shadow: 0 0 6px #38bdf8;
+    }
+
+    .uv-invalid-glow {
+      color: #f43f5e;
+      border: 1px dashed #f43f5e;
+      background: rgba(244, 63, 94, 0.14);
+      text-shadow: 0 0 6px #f43f5e;
+    }
+
+    .uv-hidden-ink {
+      display: none;
+      color: #38bdf8;
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9.5px;
+      margin-top: 3px;
+      border-top: 1px dashed #6d28d9;
+      padding-top: 2px;
+    }
+
+    #inspection-desk.uv-mode .uv-hidden-ink {
+      display: block;
+    }
+
+    .uv-modal-secret {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 4px;
+      background-color: #191030;
+      border: 1px dashed #38bdf8;
+      color: #38bdf8;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      text-shadow: 0 0 5px rgba(56, 189, 248, 0.5);
+    }
+
+    /* Transición suave de aguja Geiger alrededor de (110, 95) */
+    #geiger-needle {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Checkbox estilo hoja contable soviética */
+    .soviet-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: #9e231b;
+      cursor: pointer;
+    }
+
+    /* Micro-animaciones en ventanilla: parpadeo natural y sudor nervioso */
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95%, 97% { transform: scaleY(0.12); }
+    }
+    .svg-eye-blink {
+      transform-origin: center 56px;
+      animation: eyeBlink 4.2s infinite;
+    }
+
+    @keyframes sweatDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      25% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(7px); opacity: 0; }
+    }
+    .svg-sweat-drop {
+      animation: sweatDrop 1.7s infinite ease-in;
+    }
+  </style>
+</head>
+<body class="lg:h-screen lg:overflow-hidden flex flex-col justify-between p-2">
+
+  <!-- PANTALLA DE INICIO (PROPAGANDA SOVIÉTICA) -->
+  <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+    <div class="brutalist-panel max-w-2xl w-full p-6 sm:p-8 rounded-lg border-4 border-[#5c3a21] text-center relative overflow-hidden">
+      <div class="flex justify-center mb-3">
+        <svg class="w-16 h-16 text-[#9e231b] drop-shadow-md" viewBox="0 0 100 100" fill="currentColor">
+          <polygon points="50,5 63,36 96,38 71,59 79,91 50,73 21,91 29,59 4,38 37,36" />
+          <circle cx="50" cy="52" r="14" fill="#1c1f1d" />
+          <circle cx="50" cy="52" r="6" fill="#e59400" />
+        </svg>
+      </div>
+
+      <p class="text-xs sm:text-sm tracking-widest text-[#c4b59b] uppercase mb-1">Ciudad Cerrada de Svetlogorsk (Светлогорск) — 1954</p>
+      <h1 class="font-propaganda text-3xl sm:text-5xl text-[#e2dfd7] tracking-wider mb-2">
+        SECTOR-09: <span class="text-[#9e231b]">ÁTOMO ROJO</span>
+      </h1>
+      <div class="h-1 w-32 bg-[#9e231b] mx-auto mb-4 rounded"></div>
+
+      <div class="brutalist-inset p-4 rounded-md text-left text-xs sm:text-sm space-y-2 text-[#d4cfc3] mb-6 leading-relaxed">
+        <p><strong class="text-[#e59400]">CRÓNICAS DE SVETLOGORSK (v6.0 — LUZ NEGRA Y CUOTAS):</strong> Custodia la entrada principal de la central nuclear más grande de la URSS.</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>1. Comparación Facial y Lámpara UV:</strong> Verifica rostro vs. foto. Desde el <strong>Día 3</strong> se habilita la <span class="text-[#a78bfa] font-bold">[ 🔦 LÁMPARA UV ]</span> para detectar marcas de agua falsas y tinta invisible.</li>
+          <li><strong>2. Contador Geiger:</strong> Si la radiación es &ge; 50 R/h, envía al sujeto a <span class="text-[#e59400] font-bold">[ DESCONTAMINACIÓN ]</span>.</li>
+          <li><strong>3. Cuotas Progresivas y Redadas:</strong> Cada 5 días la cuota aumenta (+2 trabajadores). No superes los <strong>135 RUB ganados en un solo día</strong> o sufrirás una redada nocturna.</li>
+          <li><strong>4. Departamento Estatal 4B:</strong> Administra a tu familia, compra Yodo o Café Negro, envía donativos y revisa tu Carpeta de Evidencias.</li>
+        </ul>
+      </div>
+
+      <button id="btn-start-game" class="industrial-btn bg-[#9e231b] hover:bg-[#b52920] text-white font-propaganda text-lg sm:text-xl px-8 py-3.5 rounded-md w-full sm:w-auto cursor-pointer">
+        INICIAR SERVICIO EN SVETLOGORSK
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE PERIÓDICO MATUTINO ("ГОЛОС СВЕТЛОГОРСКА") -->
+  <div id="newspaper-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-5">
+    <div class="newspaper-sheet max-w-2xl w-full p-5 sm:p-7 rounded-sm relative">
+      <div class="border-b-4 border-double border-[#181614] pb-2 mb-3 text-center">
+        <div class="flex justify-between text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#4a4338] mb-1">
+          <span>ÓRGANO OFICIAL DEL COMITÉ DE SVETLOGORSK</span>
+          <span id="news-edition-meta">EDICIÓN Nº 001 • 14 OCT 1954</span>
+        </div>
+        <h2 class="font-propaganda text-2xl sm:text-4xl tracking-wider text-[#181614]">
+          ГОЛОС СВЕТЛОГОРСКА
+        </h2>
+        <div class="text-[11px] font-bold tracking-widest uppercase text-[#9e231b]">
+          LA VOZ DE SVETLOGORSK • CIUDAD DE LA LUZ ATÓMICA
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h3 id="news-headline" class="font-propaganda text-xl sm:text-2xl uppercase leading-tight text-[#181614] mb-2 border-b border-[#8a7b63] pb-1.5">
+          ¡GLORIA AL ÁTOMO SOVIÉTICO! INAUGURADA LA CENTRAL NUCLEAR MÁS GRANDE DEL MUNDO
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
+          <div class="sm:col-span-2 text-xs sm:text-sm leading-relaxed text-[#26231e] space-y-2">
+            <p id="news-body-1">...</p>
+            <p id="news-body-2" class="italic text-[#4a4338]">...</p>
+          </div>
+          <div class="border-2 border-[#181614] p-2 bg-[#d5ccb6] text-center">
+            <svg viewBox="0 0 120 90" class="w-full h-20 mx-auto mb-1">
+              <rect x="0" y="0" width="120" height="90" fill="#c7bda6" />
+              <path d="M 10 85 L 22 25 L 44 25 L 54 85 Z" fill="#4a4640" stroke="#181614" stroke-width="2"/>
+              <path d="M 48 85 L 58 32 L 76 32 L 84 85 Z" fill="#3a3631" stroke="#181614" stroke-width="2"/>
+              <rect x="78" y="48" width="32" height="37" fill="#5e584f" stroke="#181614" stroke-width="2"/>
+              <polygon points="94,10 97,18 105,18 99,23 101,31 94,26 87,31 89,23 83,18 91,18" fill="#9e231b"/>
+              <path d="M 25 22 Q 33 8 45 14 Q 55 5 66 16" fill="none" stroke="#181614" stroke-width="1.5" stroke-dasharray="3,2"/>
+            </svg>
+            <span id="news-caption" class="text-[9px] font-bold uppercase block leading-tight text-[#2b2722]">
+              COMPLEJO ENERGÉTICO SECTOR-09
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t-2 border-[#181614] pt-3 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span id="news-footer-motto" class="text-[11px] font-bold uppercase text-[#4a4338]">
+          "LA VIGILANCIA ES EL ESCUDO DE LA PATRIA"
+        </span>
+        <button id="btn-close-newspaper" class="industrial-btn bg-[#2c5e3b] hover:bg-[#367348] text-white font-propaganda text-sm sm:text-base px-6 py-2.5 rounded cursor-pointer w-full sm:w-auto">
+          COMENZAR TURNO EN GARITA ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE NOTA CONFIDENCIAL OLVIDADA -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <div class="crumpled-note max-w-md w-full p-5 sm:p-6 rounded-sm relative transform-none">
+      <div class="flex justify-between items-center border-b border-[#7a6b52] pb-1.5 mb-3">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#9e231b]">📄 NOTA ARCHIVADA EN EVIDENCIAS</span>
+        <span id="note-modal-tag" class="text-[10px] font-mono bg-[#dfd5bc] px-1.5 py-0.5 border border-[#8a7b63]">ARCHIVO SVETLOGORSK</span>
+      </div>
+      <p id="note-modal-content" class="text-xs sm:text-sm leading-relaxed italic text-[#1f1c18] mb-3 whitespace-pre-line">
+      </p>
+      <div id="note-modal-uv-secret" class="uv-modal-secret hidden mb-4">
+      </div>
+      <button onclick="closeNoteModal()" class="industrial-btn bg-[#5c3a21] hover:bg-[#754a2b] text-[#dfd5bc] font-propaganda text-xs px-4 py-2 rounded w-full cursor-pointer">
+        GUARDAR EN CARPETA DE EVIDENCIAS Y CONTINUAR
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL INTERACTIVO: DEPARTAMENTO ESTATAL 4B (FASE NOCTURNA v5.0) -->
+  <div id="economy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2 sm:p-4 overflow-y-auto">
+    <div class="soviet-paper max-w-3xl w-full p-4 sm:p-6 rounded-md border-4 border-[#5c3a21] text-[#1f1c18] relative my-auto">
+      
+      <!-- Encabezado del Departamento -->
+      <div class="flex flex-wrap justify-between items-start border-b-2 border-[#5c3a21] pb-2 mb-3 gap-2">
+        <div>
+          <div class="text-[10px] font-bold tracking-widest text-[#5c3a21]">BLOQUE RESIDENCIAL V • SVETLOGORSK</div>
+          <h2 id="econ-title" class="font-propaganda text-lg sm:text-2xl text-[#9e231b]">DEPARTAMENTO ESTATAL 4B — NOCHE DÍA 1</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-[#1f1c18] text-[#dfd5bc] px-3 py-1.5 rounded text-right">
+            <span class="text-[9px] text-[#a8a296] block uppercase">FONDOS DISPONIBLES</span>
+            <strong id="econ-available" class="font-mono-tech text-base sm:text-lg text-[#33ff66]">55 RUB</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen Contable Rápido -->
+      <div class="grid grid-cols-3 gap-2 bg-[#cbbba0]/80 p-2 rounded border border-[#8a7b63] mb-3 text-[11px]">
+        <div>
+          <span class="text-[#5c3a21] block text-[9px] font-bold">SALDO PREVIO:</span>
+          <strong id="econ-prev-rubles" class="font-mono-tech">0 RUB</strong>
+        </div>
+        <div>
+          <span class="text-[#1e6b34] block text-[9px] font-bold">GANANCIA DEL TURNO:</span>
+          <strong id="econ-earned" class="font-mono-tech text-[#1e6b34]">+0 RUB (Lím: 135)</strong>
+        </div>
+        <div>
+          <span class="text-[#9e231b] block text-[9px] font-bold">MULTAS HOY:</span>
+          <strong id="econ-fines" class="font-mono-tech text-[#9e231b]">-0 RUB</strong>
+        </div>
+      </div>
+
+      <!-- Notificación de Redada Nocturna por Ganancias Excesivas en el Día -->
+      <div id="night-raid-banner" class="hidden p-2.5 rounded border-2 border-[#9e231b] bg-[#f2d6d3] text-[#7a1610] text-[11px] mb-3 leading-snug">
+      </div>
+
+      <!-- Pestañas de Navegación del Departamento -->
+      <div class="grid grid-cols-3 gap-1.5 mb-3">
+        <button id="tab-btn-family" onclick="switchAptTab('family')" class="industrial-btn bg-[#2c5e3b] text-white py-2 px-2 rounded font-propaganda text-[11px] sm:text-xs cursor-pointer">
+          🏠 MANUTENCIÓN Y FAMILIA
+        </button>
+        <button id="tab-btn-market" onclick="switchAptTab('market')" class="industrial-btn bg-[#5c3a21] text-[#dfd5bc] py-2 px-2 rounded font-propaganda text-[11px] sm:text-xs cursor-pointer">
+          💼 MERCADO Y GESTIONES
+        </button>
+        <button id="tab-btn-evidence" onclick="switchAptTab('evidence')" class="industrial-btn bg-[#5c3a21] text-[#dfd5bc] py-2 px-2 rounded font-propaganda text-[11px] sm:text-xs cursor-pointer">
+          📁 EVIDENCIAS (<span id="evidence-tab-count">0</span>)
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: MANUTENCIÓN Y FAMILIA -->
+      <div id="apt-tab-family" class="space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Columna de Gastos Familiares -->
+          <div class="space-y-2 text-xs">
+            <div class="font-bold text-[10px] uppercase tracking-wider text-[#5c3a21] border-b border-[#8a7b63] pb-1">
+              PRESUPUESTO DEL HOGAR
+            </div>
+
+            <div class="flex items-center justify-between p-2 bg-[#d6c7ab] rounded border border-[#8a7b63]">
+              <label class="flex items-center gap-2 font-bold">
+                <input type="checkbox" checked disabled class="soviet-checkbox">
+                <span>Alquiler Estatal (Obligatorio)</span>
+              </label>
+              <span class="font-mono-tech font-bold text-[#9e231b]">20 RUB</span>
+            </div>
+
+            <div class="flex items-center justify-between p-2 bg-[#d6c7ab] rounded border border-[#8a7b63]">
+              <label for="chk-heat" class="flex items-center gap-2 cursor-pointer font-bold">
+                <input type="checkbox" id="chk-heat" checked class="soviet-checkbox" onchange="recalculateEconomy()">
+                <div>
+                  <span>Calefacción de Carbón</span>
+                  <span class="block text-[9px] font-normal text-[#5c3a21]">Protege del frío invernal.</span>
+                </div>
+              </label>
+              <span class="font-mono-tech font-bold">15 RUB</span>
+            </div>
+
+            <div class="flex items-center justify-between p-2 bg-[#d6c7ab] rounded border border-[#8a7b63]">
+              <label for="chk-food" class="flex items-center gap-2 cursor-pointer font-bold">
+                <input type="checkbox" id="chk-food" checked class="soviet-checkbox" onchange="recalculateEconomy()">
+                <div>
+                  <span>Raciones de Comida</span>
+                  <span class="block text-[9px] font-normal text-[#5c3a21]">Nutrición y ánimo familiar.</span>
+                </div>
+              </label>
+              <span class="font-mono-tech font-bold">15 RUB</span>
+            </div>
+
+            <div class="flex items-center justify-between p-2 bg-[#d6c7ab] rounded border border-[#8a7b63]">
+              <label for="chk-meds" class="flex items-center gap-2 cursor-pointer font-bold">
+                <input type="checkbox" id="chk-meds" class="soviet-checkbox" onchange="recalculateEconomy()">
+                <div>
+                  <span>Medicinas de Botiquín</span>
+                  <span class="block text-[9px] font-normal text-[#5c3a21]">Cura estados de enfermedad.</span>
+                </div>
+              </label>
+              <span class="font-mono-tech font-bold">20 RUB</span>
+            </div>
+          </div>
+
+          <!-- Columna de Moral Familiar y Rumores de Svetlogorsk -->
+          <div class="flex flex-col justify-between bg-[#d6c7ab] p-3 rounded border border-[#8a7b63] space-y-2">
+            <div>
+              <div class="flex justify-between items-center border-b border-[#8a7b63] pb-1 mb-2">
+                <span class="font-bold text-[10px] uppercase tracking-wider text-[#5c3a21]">ESTADO Y MORAL FAMILIAR</span>
+                <span id="econ-morale-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#2c5e3b] text-white">MORAL ALTA</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-[11px] mb-2 bg-[#cbbba0] p-1.5 rounded">
+                <div>
+                  <span class="text-[9px] text-[#5c3a21] block">SALUD:</span>
+                  <strong id="econ-family-status" class="text-[#1e6b34]">ESTABLE</strong>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#5c3a21] block">BONO MATUTINO:</span>
+                  <strong id="econ-family-perk" class="text-[#1f1c18]">+1 Café Casero</strong>
+                </div>
+              </div>
+
+              <div class="text-[10px] font-bold text-[#9e231b] uppercase mb-1">💬 RELATO NOCTURNO (SVETLOGORSK):</div>
+              <div id="family-rumor-box" class="bg-[#efe7d1] p-2.5 rounded border border-[#8a7b63] text-[11px] italic leading-relaxed text-[#211d18] min-h-[96px]">
+                "Tu esposa Nadezhda vuelve del turno en el comedor central con pan caliente: 'Todos hablan de la inauguración de la planta, pero los ingenieros del Sector B apenas probaron bocado hoy...'"
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: MERCADO NEGRO Y GESTIONES -->
+      <div id="apt-tab-market" class="hidden space-y-2.5 text-xs">
+        <div class="bg-[#1f1c18] text-[#dfd5bc] p-2 rounded flex flex-wrap justify-between items-center gap-2 text-[11px]">
+          <span>INVENTARIO: <strong id="market-inv-yodo" class="text-[#33ff66]">0 Pastillas Yodo</strong> | <strong id="market-inv-coffee" class="text-[#e59400]">Sin Termo Café</strong></span>
+          <span>SOSPECHA PARTIDO: <strong id="market-suspicion-val" class="text-[#ff6b6b]">0%</strong></span>
+        </div>
+
+        <!-- Aviso informativo sobre límite de ganancia diaria -->
+        <div id="audit-warning-box" class="p-2 rounded border border-[#5c3a21] bg-[#d6c7ab] text-[#3a332a] text-[10px]">
+          ℹ️ <strong>CONTROL FINANCIERO DEL COMITÉ:</strong> Tus ahorros acumulados son seguros, pero ganar más de <strong>135 RUB en un solo turno</strong> (salarios + sobornos) activa una <strong>Redada Domiciliaria</strong> nocturna.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <!-- Ítem 1: Pastillas de Yoduro de Potasio -->
+          <div class="bg-[#d6c7ab] p-2.5 rounded border border-[#8a7b63] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-1">
+                <span class="font-bold text-xs text-[#1f1c18]">💊 Yoduro de Potasio</span>
+                <span class="font-mono-tech font-bold bg-[#1f1c18] text-[#33ff66] px-1.5 py-0.5 rounded text-[10px]">25 RUB</span>
+              </div>
+              <p class="text-[10px] text-[#3a332a] leading-snug mb-2">
+                Consumible táctico. Úsalo en la barra superior durante tu turno para reducir la <strong>Inestabilidad del Reactor (-15%)</strong>.
+              </p>
+            </div>
+            <button id="btn-buy-yodo" onclick="buyBlackMarketItem('YODO')" class="industrial-btn bg-[#2c5e3b] hover:bg-[#367348] text-white py-1.5 px-2 rounded font-propaganda text-[10px] w-full cursor-pointer">
+              COMPRAR PASTILLA
+            </button>
+          </div>
+
+          <!-- Ítem 2: Termo de Café Negro -->
+          <div class="bg-[#d6c7ab] p-2.5 rounded border border-[#8a7b63] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-1">
+                <span class="font-bold text-xs text-[#1f1c18]">☕ Termo Café Negro</span>
+                <span class="font-mono-tech font-bold bg-[#1f1c18] text-[#e59400] px-1.5 py-0.5 rounded text-[10px]">20 RUB</span>
+              </div>
+              <p class="text-[10px] text-[#3a332a] leading-snug mb-2">
+                Mantiene tus reflejos alerta. Reduce a la <strong>mitad el tiempo de escaneo Geiger</strong> durante todo el próximo turno.
+              </p>
+            </div>
+            <button id="btn-buy-coffee" onclick="buyBlackMarketItem('COFFEE')" class="industrial-btn bg-[#5c3a21] hover:bg-[#754a2b] text-[#dfd5bc] py-1.5 px-2 rounded font-propaganda text-[10px] w-full cursor-pointer">
+              PREPARAR TERMO
+            </button>
+          </div>
+
+          <!-- Ítem 3: Donativo Patriótico / Obsequio al Comisariado -->
+          <div class="bg-[#d6c7ab] p-2.5 rounded border border-[#8a7b63] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-1">
+                <span class="font-bold text-xs text-[#9e231b]">🎖️ Donativo Patriótico</span>
+                <span class="font-mono-tech font-bold bg-[#9e231b] text-white px-1.5 py-0.5 rounded text-[10px]">35 RUB</span>
+              </div>
+              <p class="text-[10px] text-[#3a332a] leading-snug mb-2">
+                Envía un obsequio al Fondo del Partido y al Comisario. Reduce la <strong>Sospecha del Partido (-18%)</strong> y limpia auditorías.
+              </p>
+            </div>
+            <button id="btn-buy-bribe-gift" onclick="buyBlackMarketItem('GIFT')" class="industrial-btn bg-[#9e231b] hover:bg-[#b52920] text-white py-1.5 px-2 rounded font-propaganda text-[10px] w-full cursor-pointer">
+              ENVIAR OBSEQUIO
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: CARPETA DE EVIDENCIAS -->
+      <div id="apt-tab-evidence" class="hidden space-y-2">
+        <div class="flex justify-between items-center text-[10px] text-[#5c3a21] font-bold border-b border-[#8a7b63] pb-1">
+          <span>ARCHIVO CLANDESTINO DE NOTAS RECUPERADAS EN GARITA 04</span>
+          <span>CONFIDENCIAL</span>
+        </div>
+        <div id="evidence-list-container" class="max-h-52 overflow-y-auto space-y-2 pr-1">
+          <div class="text-xs italic text-[#5c3a21] p-4 text-center bg-[#d6c7ab] rounded border border-dashed border-[#8a7b63]">
+            Aún no has recogido notas confidenciales en tu escritorio. Haz clic en los papeles arrugados que olviden los trabajadores.
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie de Balance y Botón de Dormir -->
+      <div class="mt-3 pt-2.5 border-t-2 border-[#5c3a21] flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div class="text-xs">
+          <span class="text-[#5c3a21] font-bold">SALDO TRAS MANUTENCIÓN: </span>
+          <strong id="econ-remaining" class="font-mono-tech text-base text-[#1e6b34]">0 RUB</strong>
+          <span id="econ-warning-msg" class="block text-[10px] font-bold text-[#9e231b] hidden">
+            ⚠ Fondos insuficientes para cubrir los conceptos marcados.
+          </span>
+        </div>
+
+        <button id="btn-confirm-economy" class="industrial-btn bg-[#2c5e3b] hover:bg-[#367348] text-white font-propaganda text-xs sm:text-sm px-5 py-2.5 rounded-md w-full sm:w-auto cursor-pointer">
+          DORMIR Y COMENZAR DÍA SIGUIENTE ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE FIN DEL JUEGO (GAME OVER) -->
+  <div id="gameover-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+    <div class="brutalist-panel max-w-lg w-full p-6 rounded-lg border-4 border-[#9e231b] text-center">
+      <h2 id="go-title" class="font-propaganda text-2xl sm:text-3xl text-[#9e231b] mb-1">FIN DEL SERVICIO</h2>
+      <p id="go-subtitle" class="text-xs text-[#a8a296] uppercase tracking-widest mb-4">EXPEDIENTE CERRADO — SVETLOGORSK</p>
+      
+      <div id="go-body" class="brutalist-inset p-4 rounded-md text-left text-sm space-y-2 mb-6 font-mono text-[#e2dfd7]">
+      </div>
+
+      <button id="btn-restart-game" class="industrial-btn bg-[#9e231b] hover:bg-[#b52920] text-white font-propaganda text-base sm:text-lg px-6 py-3 rounded-md w-full cursor-pointer">
+        REINICIAR HISTORIAL EN GARITA
+      </button>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR DE ESTADO (HUD) -->
+  <header class="brutalist-panel rounded-lg px-2.5 py-1.5 mb-1.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div class="flex items-center gap-2">
+      <div class="bg-[#9e231b] text-white font-propaganda px-2 py-0.5 rounded text-xs sm:text-sm shadow">
+        SVETLOGORSK • S-09
+      </div>
+      <div>
+        <div id="hud-date" class="font-bold text-xs text-[#e59400]">DÍA 1 — 14 OCT 1954</div>
+        <div id="hud-progress" class="text-[10px] text-[#a8a296]">TURNO: 1 / 6 TRABAJADORES</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-3 flex-1 justify-end">
+      <!-- Botón activo de Yoduro de Potasio -->
+      <button id="btn-use-yodo" onclick="usePotassiumIodide()" title="Consumir Pastilla de Yoduro de Potasio (-15% Inestabilidad Reactor)" class="industrial-btn bg-[#1e4d2b] hover:bg-[#286639] px-2 py-1 rounded text-[10px] font-bold text-[#33ff66] cursor-pointer">
+        💊 YODO (x0)
+      </button>
+
+      <!-- Indicador activo de Termo de Café -->
+      <span id="hud-coffee-badge" class="hidden bg-[#5c3a21] border border-[#e59400] text-[#e59400] px-2 py-0.5 rounded text-[10px] font-bold">
+        ☕ CAFÉ ACTIVO
+      </span>
+
+      <button onclick="openCurrentNewspaper()" title="Releer periódico de hoy" class="industrial-btn bg-[#3d413d] hover:bg-[#4b504b] px-2 py-1 rounded text-[10px] font-bold text-[#dfd5bc] cursor-pointer">
+        📰 PRENSA
+      </button>
+
+      <div class="brutalist-inset px-2 py-1 rounded hidden md:flex items-center gap-1.5">
+        <span class="text-[10px] text-[#a8a296]">FAMILIA:</span>
+        <span id="hud-family" class="text-[11px] font-bold text-[#33ff66]">ESTABLE</span>
+      </div>
+
+      <div class="brutalist-inset px-2 py-1 rounded flex items-center gap-1.5">
+        <span class="text-[10px] text-[#a8a296]">SALARIO:</span>
+        <span id="hud-rubles" class="font-mono-tech text-xs sm:text-sm font-bold text-[#33ff66]">55 RUB</span>
+      </div>
+
+      <div class="w-20 sm:w-28">
+        <div class="flex justify-between text-[10px] mb-0.5">
+          <span class="text-[#e59400] font-bold">REACTOR</span>
+          <span id="hud-reactor-text" class="font-mono-tech text-[#e59400]">10%</span>
+        </div>
+        <div class="w-full h-2.5 brutalist-inset rounded-sm overflow-hidden p-0.5">
+          <div id="hud-reactor-bar" class="h-full bg-[#e59400] transition-all duration-500" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <div class="w-20 sm:w-28">
+        <div class="flex justify-between text-[10px] mb-0.5">
+          <span class="text-[#d94848] font-bold">PARTIDO</span>
+          <span id="hud-party-text" class="font-mono-tech text-[#d94848]">0%</span>
+        </div>
+        <div class="w-full h-2.5 brutalist-inset rounded-sm overflow-hidden p-0.5">
+          <div id="hud-party-bar" class="h-full bg-[#9e231b] transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button id="btn-audio-toggle" title="Activar/Silenciar Sonido" class="industrial-btn bg-[#3d413d] hover:bg-[#4b504b] px-2 py-1 rounded text-[10px] font-bold text-[#e2dfd7] cursor-pointer">
+        🔊 AUDIO
+      </button>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL DE TRABAJO (3 COLUMNAS EN 100VH) -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-2 flex-1 min-h-0">
+    
+    <!-- COLUMNA IZQUIERDA: VENTANILLA DE INSPECCIÓN Y SOBORNO (3 cols) -->
+    <section class="lg:col-span-3 brutalist-panel rounded-lg p-2.5 flex flex-col justify-between gap-2 min-h-0">
+      <div class="flex flex-col gap-1.5 min-h-0">
+        <div class="flex justify-between items-center border-b border-[#121413] pb-1">
+          <span class="text-[11px] font-bold tracking-wider text-[#a8a296]">VENTANILLA Nº 04</span>
+          <span id="booth-badge" class="text-[10px] bg-[#161917] px-2 py-0.5 rounded text-[#33ff66] border border-[#2c5e3b]">SUJETO EN CABINA</span>
+        </div>
+
+        <!-- Cabina con retrato SVG -->
+        <div class="brutalist-inset rounded-md relative overflow-hidden h-40 sm:h-44 flex items-end justify-center bg-gradient-to-b from-[#232924] to-[#121513] shrink-0">
+          <div id="worker-portrait-container" class="w-36 h-40 transition-all duration-300">
+          </div>
+          <div class="absolute inset-0 window-bars pointer-events-none opacity-45"></div>
+          <div class="absolute bottom-0 inset-x-0 bg-black/85 px-2 py-1 border-t border-[#3d413d] text-center">
+            <div id="worker-name-plate" class="text-xs font-bold text-[#e2dfd7] truncate">---</div>
+          </div>
+        </div>
+
+        <!-- Burbuja de diálogo del trabajador -->
+        <div class="brutalist-inset p-2 rounded-md min-h-[54px] flex items-center">
+          <p id="worker-dialogue" class="text-[11px] italic text-[#dcd0b8] leading-snug">
+            "Buenos días, camarada inspector. Aquí tiene mis credenciales."
+          </p>
+        </div>
+
+        <!-- BANDEJA DE SOBORNO BAJO LA VENTANILLA -->
+        <div id="bribe-box" class="hidden p-2 rounded-md border-2 border-[#e59400] bg-[#362c18] shadow-lg">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-[10px] font-bold text-[#e59400] uppercase">💵 SOBRE EN RANURA</span>
+            <span id="bribe-amount-badge" class="font-mono-tech text-[11px] font-bold bg-[#1f1c18] text-[#33ff66] px-1.5 py-0.5 rounded">+20 RUB</span>
+          </div>
+          <p class="text-[10px] text-[#dfd5bc] mb-1.5 leading-tight">
+            <em>"Camarada, pase por alto este detalle..."</em>
+          </p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="handleBribe(true)" class="industrial-btn bg-[#2c5e3b] hover:bg-[#367348] text-[#33ff66] py-1 px-1.5 rounded text-[10px] font-bold cursor-pointer">
+              TOMAR SOBORNO
+            </button>
+            <button onclick="handleBribe(false)" class="industrial-btn bg-[#5c3a21] hover:bg-[#754a2b] text-[#e2dfd7] py-1 px-1.5 rounded text-[10px] font-bold cursor-pointer">
+              RECHAZAR
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Escaneo Geiger e Interrogatorio -->
+      <div class="space-y-1 shrink-0">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btn-scan-geiger" class="industrial-btn bg-[#2c5e3b] hover:bg-[#367348] text-[#33ff66] py-2 px-2 rounded-md font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer">
+            <span>☢</span> GEIGER
+          </button>
+          <button id="btn-interrogate" class="industrial-btn bg-[#5c3a21] hover:bg-[#754a2b] text-[#e59400] py-2 px-2 rounded-md font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer">
+            <span>❗</span> INTERROGAR
+          </button>
+        </div>
+        <p class="text-[9px] text-center text-[#8e897f]">Mide radiación o presiona al sujeto sobre anomalías.</p>
+      </div>
+    </section>
+
+    <!-- COLUMNA CENTRAL: ESCRITORIO DE DOCUMENTOS Y MANUAL (5 cols) -->
+    <section id="inspection-desk" class="lg:col-span-5 brutalist-panel rounded-lg p-2.5 flex flex-col justify-between bg-[#211f1b] min-h-0 transition-colors duration-200">
+      <div class="flex flex-wrap justify-between items-center border-b border-[#121413] pb-1 mb-1.5 gap-1.5 shrink-0">
+        <span class="text-[11px] font-bold tracking-wider text-[#c4b59b]">MESA DE INSPECCIÓN</span>
+        
+        <!-- INTERRUPTOR DE LÁMPARA UV (LUZ NEGRA DESBLOQUEABLE DÍA 3) -->
+        <button id="btn-toggle-uv" onclick="toggleUVLamp()" disabled class="industrial-btn bg-[#2b2d2b] text-[#8e897f] px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold tracking-wide cursor-pointer">
+          🔒 LÁMPARA UV: DISPONIBLE DESDE DÍA 3 (EQUIPO DEL MINISTERIO)
+        </button>
+      </div>
+
+      <!-- Superficie del escritorio organizada en flujo vertical limpio sin solapamientos -->
+      <div class="flex flex-col gap-1.5 flex-1 min-h-0 overflow-y-auto pr-0.5">
+        
+        <!-- FILA 1: PASE DE IDENTIDAD + ORDEN DE TURNO (2 COLUMNAS IGUALES) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 shrink-0">
+          
+          <!-- DOCUMENTO 1: PASE DE IDENTIDAD (ESTAMPABLE + MARCA DE AGUA UV) -->
+          <div id="doc-id" onclick="stampDocument(event, 'doc-id')" class="soviet-paper stamp-cursor-approve rounded-md p-2 relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start border-b border-[#5c3a21] pb-0.5 mb-1">
+                <div>
+                  <div class="text-[8px] font-bold tracking-widest text-[#5c3a21]">URSS • SVETLOGORSK</div>
+                  <div class="text-[10px] font-bold uppercase leading-tight">PASE DE IDENTIDAD</div>
+                </div>
+                <span id="doc-id-serial" class="font-mono-tech text-[9px] bg-[#cbbba0] px-1 py-0.2 rounded border border-[#8a7b63]">Nº 0000</span>
+              </div>
+
+              <div class="flex gap-2 items-center mb-1">
+                <div id="doc-id-photo" class="w-12 h-14 bg-[#b8a98e] border border-[#5c3a21] shrink-0 overflow-hidden flex items-end justify-center">
+                </div>
+                <div class="text-[9.5px] space-y-0.5 overflow-hidden flex-1">
+                  <div>
+                    <span class="text-[7.5px] text-[#5c3a21] block leading-none">TITULAR:</span>
+                    <strong id="doc-id-name" class="block leading-tight truncate">---</strong>
+                  </div>
+                  <div>
+                    <span class="text-[7.5px] text-[#5c3a21] block leading-none">CARGO:</span>
+                    <span id="doc-id-role" class="block leading-tight text-[9px] truncate">---</span>
+                  </div>
+                  <div>
+                    <span class="text-[7.5px] text-[#5c3a21] block leading-none">EXPIRA:</span>
+                    <strong id="doc-id-expiry" class="font-mono-tech text-[9.5px] leading-tight">---</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Marca de agua oculta visible solo con Lámpara UV -->
+              <div id="doc-id-uv-mark" class="uv-watermark-box uv-valid-glow mb-1">
+                [ ⚛ SELLO UV: URSS-ATÓMICO 1954 ]
+              </div>
+
+              <div class="flex justify-between items-center pt-0.5 border-t border-[#a3947a]">
+                <span class="text-[7.5px] text-[#5c3a21]">SELLO OFICIAL</span>
+                <div id="doc-id-stamp" class="ink-stamp text-[7px]">MINISTERIO DE ENERGÍA</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOCUMENTO 2: ORDEN DE TURNO -->
+          <div id="doc-permit" onclick="stampDocument(event, 'doc-permit')" class="soviet-paper stamp-cursor-approve rounded-md p-2 relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start border-b border-[#2c5e3b] pb-0.5 mb-1">
+                <div>
+                  <div class="text-[8px] font-bold tracking-widest text-[#2c5e3b]">CENTRAL ATÓMICA S-09</div>
+                  <div class="text-[10px] font-bold uppercase leading-tight">ORDEN DE TURNO</div>
+                </div>
+                <span class="text-[8px] font-bold text-[#9e231b]">SECRETO</span>
+              </div>
+
+              <div class="text-[9.5px] space-y-1 mb-1">
+                <div>
+                  <span class="text-[7.5px] text-[#5c3a21] block leading-none">ASIGNADO A:</span>
+                  <strong id="doc-permit-name" class="block leading-tight truncate">---</strong>
+                </div>
+                <div class="grid grid-cols-2 gap-1 bg-[#cbbba0]/60 p-1 rounded border border-[#9e8e73]">
+                  <div class="overflow-hidden">
+                    <span class="text-[7.5px] text-[#5c3a21] block leading-none">SECTOR:</span>
+                    <strong id="doc-permit-sector" class="text-[9px] text-[#1f1c18] block truncate">---</strong>
+                  </div>
+                  <div>
+                    <span class="text-[7.5px] text-[#5c3a21] block leading-none">FECHA:</span>
+                    <strong id="doc-permit-date" class="font-mono-tech text-[9.5px] block">---</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Marca de agua oculta de Orden de Turno visible solo con Lámpara UV -->
+              <div id="doc-permit-uv-mark" class="uv-watermark-box uv-valid-glow mb-1">
+                [ ☢ SELLO UV: CENTRAL S-09 OK ]
+              </div>
+
+              <div class="flex justify-between items-center pt-0.5 border-t border-[#a3947a]">
+                <span class="text-[7.5px] text-[#5c3a21]">CONTROL:</span>
+                <div id="doc-permit-stamp" class="ink-stamp text-[7px]">SECTOR-09 VERIFICADO</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FILA 2: REJILLA ADAPTATIVA PARA ANEXO ESPECIAL Y NOTA CONFIDENCIAL -->
+        <div id="secondary-docs-row" class="hidden grid grid-cols-1 gap-2 shrink-0">
+          
+          <!-- DOCUMENTO 3: DOCUMENTO ESPECIAL ADICIONAL -->
+          <div id="doc-special" onclick="stampDocument(event, 'doc-special')" class="hidden soviet-paper stamp-cursor-approve rounded-md p-1.5 relative overflow-hidden border-2 border-[#2c5e3b] flex flex-col justify-between">
+            <div class="flex justify-between items-center border-b border-[#5c3a21] pb-0.5 mb-1 gap-1">
+              <div class="overflow-hidden">
+                <span id="doc-special-subtitle" class="text-[7.5px] font-bold tracking-wider text-[#2c5e3b] block truncate">ANEXO OBLIGATORIO • URSS</span>
+                <strong id="doc-special-title" class="text-[9.5px] uppercase text-[#1f1c18] block truncate">CERTIFICADO MÉDICO DOSIMÉTRICO</strong>
+              </div>
+              <span class="font-mono-tech text-[8px] bg-[#cbbba0] px-1 py-0.2 rounded border border-[#8a7b63] shrink-0">ANEXO</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 text-[9px] mb-1">
+              <div class="overflow-hidden">
+                <span class="text-[7.5px] text-[#5c3a21] block leading-none">TITULAR:</span>
+                <strong id="doc-special-holder" class="block truncate">---</strong>
+              </div>
+              <div>
+                <span class="text-[7.5px] text-[#5c3a21] block leading-none">VIGENCIA:</span>
+                <strong id="doc-special-expiry" class="font-mono-tech text-[#1f1c18]">---</strong>
+              </div>
+            </div>
+            <div class="flex justify-between items-center bg-[#cbbba0]/60 px-1.5 py-0.5 rounded border border-[#9e8e73] gap-1">
+              <div class="overflow-hidden">
+                <span class="text-[7px] text-[#5c3a21] block leading-none">DICTAMEN:</span>
+                <strong id="doc-special-detail" class="text-[8.5px] text-[#1e6b34] block truncate">APTO PARA EXPOSICIÓN CONTROLADA</strong>
+              </div>
+              <div id="doc-special-stamp" class="ink-stamp text-[6.5px] shrink-0">SANIDAD SVETLOGORSK</div>
+            </div>
+          </div>
+
+          <!-- NOTA CONFIDENCIAL OLVIDADA (CLICABLE + TINTA INVISIBLE UV) -->
+          <div id="forgotten-note-card" onclick="openNoteModal()" class="hidden crumpled-note rounded p-1.5 flex flex-col justify-between gap-1 transform-none">
+            <div class="flex items-start justify-between gap-1.5">
+              <div class="flex items-start gap-1.5 overflow-hidden">
+                <span class="text-sm leading-none mt-0.5">📝</span>
+                <div class="overflow-hidden">
+                  <span class="text-[8.5px] font-bold uppercase text-[#9e231b] block leading-tight">PAPEL ARRUGADO OLVIDADO</span>
+                  <span id="forgotten-note-preview" class="text-[9px] italic text-[#3a332a] block leading-snug line-clamp-2">Haz clic para leer la nota confidencial...</span>
+                </div>
+              </div>
+              <span class="text-[8px] font-bold bg-[#dfd5bc] px-1.5 py-0.5 border border-[#8a7b63] shrink-0">LEER</span>
+            </div>
+            <div id="forgotten-note-uv-preview" class="uv-hidden-ink text-[8.5px] leading-tight">
+              🔦 [TINTA INVISIBLE DETECTADA]: Abre la nota para descifrar.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FILA 3: MANUAL Y ORDEN DEL DÍA COMPACTO (SIN ESPACIOS VACÍOS) -->
+        <div id="doc-manual" class="soviet-paper rounded-md p-2 border-2 border-[#5c3a21] bg-[#d6c7ab] shrink-0">
+          <div class="flex justify-between items-center border-b border-[#5c3a21] pb-1 mb-1.5">
+            <span class="font-propaganda text-[10.5px] text-[#9e231b] tracking-wide">📖 MANUAL Y ORDEN DEL DÍA</span>
+            <span id="manual-date-badge" class="font-mono-tech text-[9.5px] font-bold bg-[#1f1c18] text-[#dfd5bc] px-1.5 py-0.2 rounded">14 OCT 1954</span>
+          </div>
+          
+          <!-- Reglas base en una fila compacta de 3 celdas -->
+          <div class="grid grid-cols-3 gap-1.5 text-[9px] mb-1.5">
+            <div class="bg-[#cbbba0]/80 px-1.5 py-1 rounded border border-[#9e8e73]">
+              <span class="font-bold block text-[#5c3a21] text-[7.5px] uppercase">1. SECTORES:</span>
+              <span id="manual-sectors" class="font-bold text-[#1f1c18] text-[9.5px]">A, B, C, D</span>
+            </div>
+            <div class="bg-[#cbbba0]/80 px-1.5 py-1 rounded border border-[#9e8e73]">
+              <span class="font-bold block text-[#5c3a21] text-[7.5px] uppercase">2. RADIACIÓN:</span>
+              <span id="manual-rad-limit" class="font-mono-tech font-bold text-[#9e231b] text-[9.5px]">MAX 50 R/h</span>
+            </div>
+            <div class="bg-[#cbbba0]/80 px-1.5 py-1 rounded border border-[#9e8e73]">
+              <span class="font-bold block text-[#5c3a21] text-[7.5px] uppercase">3. ROSTRO / UV:</span>
+              <span id="manual-uv-rule" class="font-bold text-[#1f1c18] text-[9px] block truncate">Foto debe coincidir</span>
+            </div>
+          </div>
+
+          <!-- Bloque dedicado y bien legible para la Orden del Día del Comisariado -->
+          <div id="manual-daily-order-box" class="bg-[#efe7d1] px-2 py-1 rounded border border-[#5c3a21] text-[9.5px]">
+            <div class="flex justify-between items-center mb-0.5">
+              <span class="font-propaganda text-[#9e231b] uppercase text-[8.5px] tracking-wider">📋 ORDEN DEL DÍA DEL COMISARIADO</span>
+              <span id="manual-daily-order-code" class="font-mono-tech text-[8.5px] font-bold bg-[#1f1c18] text-[#e59400] px-1.5 py-0.2 rounded">REG-00</span>
+            </div>
+            <span id="manual-daily-order-text" class="font-bold text-[#1f1c18] block leading-tight">SIN DIRECTIVAS EXTRA: Aplicar reglamento estándar de identidad, vigencia, sector y radiación.</span>
+          </div>
+
+          <!-- Aviso de orden telefónica dinámica -->
+          <div id="manual-special-note" class="mt-1 text-[8.5px] font-bold text-[#9e231b] bg-[#cbbba0] px-1.5 py-0.5 rounded border border-[#9e231b]/50 hidden leading-tight">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FILA 4: Boletín de retroalimentación tras cada decisión -->
+      <div id="feedback-banner" class="mt-1.5 brutalist-inset p-1.5 rounded-md border-l-4 border-[#e59400] text-[10.5px] font-mono text-[#e2dfd7] shrink-0 leading-tight">
+        [SISTEMA]: Coteja rostro, documentos y radiación antes de estampar.
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: CONTADOR GEIGER, TELÉFONO Y TAMPÓN DE SELLOS (4 cols) -->
+    <section class="lg:col-span-4 brutalist-panel rounded-lg p-2.5 flex flex-col justify-between gap-2 min-h-0">
+      
+      <!-- 1. CONTADOR GEIGER ANALÓGICO RECALIBRADO (cx=110, cy=95) -->
+      <div class="brutalist-inset p-2 rounded-md">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-[11px] font-bold tracking-wider text-[#e59400]">DOSÍMETRO GEIGER-MÜLLER</span>
+          <span id="geiger-status-led" class="inline-block w-2.5 h-2.5 rounded-full bg-[#2c5e3b] border border-black shadow"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="w-40 sm:w-44 h-22 bg-[#dfd5bc] rounded border-2 border-[#111] relative overflow-hidden shrink-0 shadow-inner">
+            <svg viewBox="0 0 220 110" class="w-full h-full">
+              <rect x="0" y="0" width="220" height="110" fill="#dfd5bc" />
+              <path d="M 32.7 74.3 A 80 80 0 0 1 110 15" fill="none" stroke="#2c5e3b" stroke-width="7" />
+              <path d="M 110 15 A 80 80 0 0 1 187.3 74.3" fill="none" stroke="#9e231b" stroke-width="7" />
+              
+              <line x1="32.7" y1="74.3" x2="42.4" y2="76.9" stroke="#1f1c18" stroke-width="2" />
+              <line x1="60.4" y1="32.2" x2="66.6" y2="40.0" stroke="#1f1c18" stroke-width="2" />
+              <line x1="110" y1="15" x2="110" y2="25" stroke="#1f1c18" stroke-width="2.5" />
+              <line x1="159.6" y1="32.2" x2="153.4" y2="40.0" stroke="#9e231b" stroke-width="2" />
+              <line x1="187.3" y1="74.3" x2="177.6" y2="76.9" stroke="#9e231b" stroke-width="2" />
+
+              <text x="20" y="70" font-size="11" font-family="monospace" font-weight="bold" fill="#1f1c18">0</text>
+              <text x="50" y="29" font-size="10" font-family="monospace" fill="#1f1c18">25</text>
+              <text x="103" y="12" font-size="11" font-family="monospace" font-weight="bold" fill="#1f1c18">50</text>
+              <text x="160" y="29" font-size="10" font-family="monospace" fill="#9e231b">75</text>
+              <text x="184" y="70" font-size="11" font-family="monospace" font-weight="bold" fill="#9e231b">100</text>
+              <text x="95" y="60" font-size="10" font-family="monospace" fill="#5c3a21" font-weight="bold">R/h</text>
+
+              <line id="geiger-needle" x1="110" y1="95" x2="110" y2="18" stroke="#9e231b" stroke-width="3" stroke-linecap="round" transform="rotate(-75, 110, 95)" />
+              <circle cx="110" cy="95" r="8" fill="#1f1c18" />
+              <circle cx="110" cy="95" r="3" fill="#8a7b63" />
+            </svg>
+          </div>
+
+          <div class="crt-screen flex-1 h-22 rounded p-1.5 flex flex-col justify-center items-center text-center">
+            <span class="text-[9px] opacity-75">LECTURA</span>
+            <div id="geiger-digital" class="font-mono-tech text-lg sm:text-xl font-bold tracking-wider">--- R/h</div>
+            <span id="geiger-warning-text" class="text-[9px] mt-0.5 text-[#33ff66]">SIN ESCANEAR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TELÉFONO NEGRO DE BAQUELITA -->
+      <div id="phone-box" class="brutalist-inset p-2 rounded-md border-2 border-[#2b2d2b] transition-all">
+        <div class="flex justify-between items-center mb-1">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs">☎️</span>
+            <span class="text-[11px] font-bold text-[#c4b59b]">LÍNEA COMISARIADO</span>
+          </div>
+          <span id="phone-status" class="text-[9px] px-1.5 py-0.5 rounded bg-[#2b2d2b] text-[#8e897f]">EN LÍNEA</span>
+        </div>
+
+        <div id="phone-transcript" class="bg-[#121314] p-1.5 rounded text-[10px] text-[#a8a296] min-h-[44px] border border-[#25282c] mb-1.5 leading-snug">
+          Sin transmisiones entrantes. Mantenga la vigilancia en Svetlogorsk.
+        </div>
+
+        <button id="btn-answer-phone" disabled class="industrial-btn bg-[#5c3a21] hover:bg-[#754a2b] text-[#e59400] w-full py-1 px-2 rounded text-[11px] font-bold uppercase cursor-pointer">
+          CONTESTAR LLAMADA ENTRANTE
+        </button>
+      </div>
+
+      <!-- 3. TAMPÓN DE SELLOS MANUALES Y BOTÓN DE DESCONTAMINACIÓN -->
+      <div class="brutalist-inset p-2 rounded-md space-y-1.5">
+        <div class="text-[9px] font-bold text-center text-[#c4b59b] tracking-widest uppercase">
+          1. SELECCIONA TINTA Y ESTAMPA EL PASE
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="pad-approve" onclick="selectInkPad('APPROVE')" class="industrial-btn ink-pad-active bg-[#2c5e3b] hover:bg-[#357047] text-white py-2 px-2 rounded font-propaganda text-xs flex flex-col items-center justify-center cursor-pointer">
+            <span>[ ✔ APROBADO ]</span>
+            <span class="text-[8px] font-mono opacity-80">TINTA VERDE</span>
+          </button>
+
+          <button id="pad-deny" onclick="selectInkPad('DENY')" class="industrial-btn bg-[#9e231b] hover:bg-[#b52920] text-white py-2 px-2 rounded font-propaganda text-xs flex flex-col items-center justify-center cursor-pointer">
+            <span>[ ✖ DENEGADO ]</span>
+            <span class="text-[8px] font-mono opacity-80">TINTA ROJA</span>
+          </button>
+        </div>
+
+        <div class="border-t border-[#2b2d2b] pt-1.5">
+          <div class="text-[9px] font-bold text-center text-[#e59400] tracking-widest uppercase mb-1">
+            2. PROTOCOLO RADIACIÓN &ge; 50 R/h
+          </div>
+          <button id="btn-decon" class="industrial-btn bg-[#c77d00] hover:bg-[#e08e00] text-[#111] w-full py-2 px-3 rounded font-propaganda text-xs flex items-center justify-between cursor-pointer">
+            <span>[ ☢ ] DESCONTAMINACIÓN</span>
+            <span class="text-[9px] font-mono font-bold">CÁMARA B</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       SISTEMA DE AUDIO SINTETIZADO (WEB AUDIO API)
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      ringInterval: null,
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggle() {
+        this.enabled = !this.enabled;
+        const btn = document.getElementById('btn-audio-toggle');
+        btn.textContent = this.enabled ? '🔊 AUDIO' : '🔇 MUDO';
+        if (!this.enabled) this.stopPhoneRing();
+      },
+
+      playGeigerClick() {
+        if (!this.enabled) return;
+        this.init();
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1150 + Math.random() * 450, this.ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.025);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.025);
+      },
+
+      playPhysicalStamp() {
+        if (!this.enabled) return;
+        this.init();
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(32, this.ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.13);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.13);
+      },
+
+      playCoinClink() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        [1320, 1760].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.18);
+        });
+      },
+
+      playAlarm() {
+        if (!this.enabled) return;
+        this.init();
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(310, this.ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(210, this.ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.14, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.38);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.38);
+      },
+
+      playInterrogate() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        [420, 320].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.09);
+        });
+      },
+
+      startPhoneRing() {
+        if (this.ringInterval) return;
+        const ringBurst = () => {
+          if (!this.enabled) return;
+          this.init();
+          const now = this.ctx.currentTime;
+          for (let i = 0; i < 6; i++) {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(i % 2 === 0 ? 780 : 920, now + i * 0.06);
+            gain.gain.setValueAtTime(0.08, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.05);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 0.05);
+          }
+        };
+        ringBurst();
+        this.ringInterval = setInterval(ringBurst, 2200);
+      },
+
+      stopPhoneRing() {
+        if (this.ringInterval) {
+          clearInterval(this.ringInterval);
+          this.ringInterval = null;
+        }
+      }
+    };
+
+    /* =========================================================================
+       CRÓNICAS DE SVETLOGORSK: PERIÓDICOS, NOTAS CONFIDENCIALES Y PERSONAJES VIP
+       ========================================================================= */
+    const NEWSPAPER_EDITIONS = [
+      {
+        headline: "¡GLORIA AL ÁTOMO SOVIÉTICO! INAUGURADA LA CENTRAL DE SVETLOGORSK",
+        body1: "Con orgullo proletario, el Ministerio de Energía Atómica abre hoy las puertas del complejo nuclear Sector-09 en Svetlogorsk. Equipada con los reactores más potentes y modernos de la URSS, nuestra ciudad cerrada iluminará el porvenir socialista.",
+        body2: "Dado el alto valor estratégico de esta tecnología, el Comité exige rigor absoluto en los puestos de control.",
+        caption: "INAUGURACIÓN OFICIAL DEL REACTOR Nº 1 EN SVETLOGORSK",
+        motto: "\"SVETLOGORSK: FARO DE LA CIENCIA SOVIÉTICA\""
+      },
+      {
+        headline: "RÉCORD DE GENERACIÓN EN EL PRIMER TURNO DE LA PLANTA",
+        body1: "Los ingenieros del Sector A y Sector B reportan un rendimiento superior al 112% de la cuota planificada por Moscú. Las familias de Svetlogorsk celebran el éxito en los comedores estatales.",
+        body2: "Se recuerda a todo el personal mantener sus credenciales visibles y respetar los perímetros de seguridad.",
+        caption: "TURBINAS OPERANDO A PLENA CAPACIDAD",
+        motto: "\"CADA KILOVATIO ES UNA VICTORIA DEL PUEBLO\""
+      },
+      {
+        headline: "DESMIENTEN RUMORES SOBRE 'NIEBLA AZUL' EN EL SECTOR C",
+        body1: "El Comisariado de Seguridad califica de 'invenciones burdas' las habladurías sobre una luminiscencia azulada observada anoche cerca de las torres de refrigeración del Sector C.",
+        body2: "Las autoridades aseguran que se trató de pruebas de iluminación atmosférica y advierten contra la difusión de pánico.",
+        caption: "INSTALACIONES EXTERIORES BAJO INSPECCIÓN RUTINARIA",
+        motto: "\"EL SILENCIO Y EL ORDEN PROTEGEN LA CIUDAD\""
+      },
+      {
+        headline: "DELEGACIÓN CIENTÍFICA DE ÉLITE ARRIBA A SVETLOGORSK",
+        body1: "Eminentes físicos nucleares liderados por el Dr. Morozov han llegado en tren blindado para supervisar experimentos de enriquecimiento en los niveles profundos del Sector-09.",
+        body2: "La vigilancia en las garitas ha sido reforzada ante posibles intentos de espionaje occidental.",
+        caption: "COMITÉ CIENTÍFICO EN VISITA DE INSPECCIÓN",
+        motto: "\"LA CIENCIA SOVIÉTICA NO TIENE LÍMITES\""
+      },
+      {
+        headline: "MANTENIMIENTO PREVENTIVO EN EL NÚCLEO Y CONTROL SANITARIO",
+        body1: "La enfermería central de Svetlogorsk realizará chequeos obligatorios tras reportarse casos aislados de fatiga entre operadores de turno nocturno.",
+        body2: "El suministro de carbón y raciones permanece garantizado para los trabajadores ejemplares.",
+        caption: "BRIGADAS DE DESCONTAMINACIÓN EN GUARDIA PERMANENTE",
+        motto: "\"DISCIPLINA FÉRREA EN CADA PUESTO DE CONTROL\""
+      },
+      {
+        headline: "ALERTA DE SEGURIDAD: DETECTADOS INTENTOS DE INFILTRACIÓN",
+        body1: "El Comisario Kaganovich ha ordenado revisar minuciosamente la identidad facial de cada empleado tras hallarse pases duplicados en la estación ferroviaria.",
+        body2: "Cualquier discrepancia entre el rostro del portador y su fotografía oficial debe ser reportada y denegada de inmediato.",
+        caption: "PATRULLAS DEL COMITÉ RECORREN EL PERÍMETRO",
+        motto: "\"UN ESPÍA EN LA PLANTA ES UN GOLPE AL CORAZÓN DE LA URSS\""
+      }
+    ];
+
+    const FORGOTTEN_NOTES_POOL = [
+      {
+        id: "NOTE_CORE4",
+        tag: "NOTA ARRUGADA",
+        preview: "El sensor de presión del Núcleo 4 lleva tres noches marcando en rojo...",
+        fullText: "\"No se lo digas al Comisario, pero el sensor de presión del Núcleo 4 lleva tres noches marcando en rojo. Morozov ordenó apagar la alarma sonora para no retrasar el informe a Moscú. Si ves gente salir del Sector B con mareos, mándalos directo a descontaminación.\"",
+        uvSecret: "[TINTA INVISIBLE UV]: Coordenadas de fuga: Galería Subterránea 4-B. Nivel de xenón 400% sobre lo normal."
+      },
+      {
+        id: "NOTE_HOSPITAL",
+        tag: "RECIBO MÉDICO",
+        preview: "Hospital Cerrado Nº 2 — Diagnóstico tachado con tinta negra...",
+        fullText: "HOSPITAL CERRADO DE SVETLOGORSK\nPaciente: Operador de Turno #412\nSíntomas: Quemaduras térmicas leves y náuseas.\n[NOTA AL MARGEN]: 'Nos obligaron a firmar un acuerdo de silencio. Dijeron que fue una intoxicación alimentaria en la cantina'.",
+        uvSecret: "[TINTA INVISIBLE UV]: Sello oculto: 'PACIENTE TRASLADADO A PABELLÓN DE AISLAMIENTO MILITAR'."
+      },
+      {
+        id: "NOTE_LETTER",
+        tag: "CARTA SIN ENVIAR",
+        preview: "Querida madre, Svetlogorsk es hermosa pero nadie puede salir...",
+        fullText: "\"Querida madre: Svetlogorsk es una ciudad nueva y tenemos calefacción, pero los trenes solo traen científicos y se llevan cajas de plomo selladas. Nadie nos deja pedir permiso para visitar el pueblo este invierno. Cuida mucho a los niños.\"",
+        uvSecret: "[TINTA INVISIBLE UV]: Postdata oculta: 'La censura postal revisa todas las cartas. Escondí esto en mi bolsillo'."
+      },
+      {
+        id: "NOTE_SUITS",
+        tag: "ESQUEMA TÉCNICO",
+        preview: "Advertencia: Los trajes antirradiación de la remesa 54 tienen fisuras...",
+        fullText: "MEMORÁNDUM INTERNO (NO ARCHIVAR):\nLos sellos de goma de los trajes protectores enviados este mes se degradan tras 40 minutos cerca del intercambiador primario. Evitar exposición prolongada.",
+        uvSecret: "[TINTA INVISIBLE UV]: Firma falsificada por el Departamento de Abastecimiento para aprobar el lote defectuoso."
+      },
+      {
+        id: "NOTE_THEFT",
+        tag: "AVISO CLANDESTINO",
+        preview: "Al inspector de la Garita 04: Alguien está robando pases de empleados...",
+        fullText: "\"Camarada inspector: Esta mañana desaparecieron tres pases en los vestuarios. Fíjate bien en las caras, las barbas y las gafas. Quien los robó no es de nuestra brigada.\"",
+        uvSecret: "[TINTA INVISIBLE UV]: 'Los falsificadores no pueden replicar la marca ultravioleta del Ministerio Atómico'."
+      },
+      {
+        id: "NOTE_VORONOVA_LOG",
+        tag: "REGISTRO HOSPITAL Nº 2",
+        preview: "Lista confidencial de ingresos nocturnos firmada por Dra. Voronova...",
+        fullText: "HOSPITAL CERRADO Nº 2 — SALA DE AISLAMIENTO\n14 casos de eritema agudo procedentes del Sector B esta semana. El Comité ordenó archivarlos como 'alergia química'. Necesito entrar al Sector D para recuperar los dosímetros originales.",
+        uvSecret: "[TINTA INVISIBLE UV]: 'Moscú sabe lo de las fugas. Quieren ocultar las cifras antes de la inspección del Ministerio'."
+      },
+      {
+        id: "NOTE_SOKOLOV_ORDERS",
+        tag: "DIRECTIVA MILITAR RESERVADA",
+        preview: "Orden de Defensa Civil: Plan de cierre perimetral de Svetlogorsk...",
+        fullText: "CUARTEL GENERAL DE DEFENSA CIVIL — RESERVADO\nEn caso de excursión térmica en el Núcleo 4, los batallones de perímetro cerrarán la carretera ferroviaria en 12 minutos. Prioridad de evacuación: personal científico de élite y archivos.",
+        uvSecret: "[TINTA INVISIBLE UV]: 'Los residentes civiles de los bloques residenciales no están incluidos en la primera fase'."
+      },
+      {
+        id: "NOTE_ORLOV_NOTES",
+        tag: "LIBRETA DE PRENSA (PRAVDA)",
+        preview: "Borrador tachado de Lev Orlov: Lo que no saldrá en el periódico...",
+        fullText: "\"Notas para artículo (NO PUBLICAR SIN CENSURA): El hormigón de la torre sur muestra grietas térmicas recientes. Los obreros trabajan turnos dobles sin relevo mientras los altavoces transmiten marchas triunfales.\"",
+        uvSecret: "[TINTA INVISIBLE UV]: Negativo fotográfico oculto en el margen: muestra vapor luminiscente saliendo de la junta 4."
+      },
+      {
+        id: "NOTE_GROMOV_BLUEPRINT",
+        tag: "CROQUIS DE VÁLVULA (NÚCLEO 4)",
+        preview: "Anotación técnica de Pavel Gromov sobre el circuito primario...",
+        fullText: "\"Las barras de control del canal 18 se atascan cuando el núcleo supera el 110% de potencia. Si siguen forzando la cuota energética para impresionar a Moscú, el sello primario no aguantará el invierno.\"",
+        uvSecret: "[TINTA INVISIBLE UV]: 'Reporte entregado al Dr. Morozov hace 5 días — rechazado por falta de patriotismo'."
+      }
+    ];
+
+    const FAMILY_RUMORS_POOL = [
+      "Tu esposa Nadezhda vuelve del comedor central con pan caliente: 'Hoy los técnicos del Sector B pidieron doble ración de leche y apenas hablaron. Dicen que las turbinas vibran hasta en el sótano.'",
+      "Tu hermano menor Misha estuvo ayudando en la enfermería de Svetlogorsk: 'Trajeron tres trajes sellados en bolsas de plomo desde el Sector C, pero el médico jefe prohibió anotarlos en el registro.'",
+      "Nadezhda comparte té caliente junto a la estufa: 'En la fila del mercado comentan que el Comisario Kaganovich revisa personalmente las listas de asistencia. Ten cuidado con los sobornos, hermano.'",
+      "Misha trae un recorte viejo del taller ferroviario: 'Anoche llegó un vagón sin ventanas escoltado por soldados. Descargaron cilindros directo hacia los ascensores del Dr. Morozov.'",
+      "Tu familia agradece el calor del hogar: 'Los vecinos del piso 3 dicen que si tienes pastillas de yoduro de potasio, las guardes como oro. Nadie confía en las lecturas oficiales de la radio.'"
+    ];
+
+    const FIRST_NAMES = [
+      "Alexei", "Viktor", "Dmitri", "Sergei", "Nikolai", "Boris", "Ivan",
+      "Anastasia", "Elena", "Tatiana", "Svetlana", "Natalia", "Irina", "Olga"
+    ];
+
+    const LAST_NAMES = [
+      "Volkov", "Sokolov", "Kovalev", "Morozov", "Petrov", "Smirnov", "Lebedev",
+      "Kozlov", "Novikov", "Orlov", "Zaitsev", "Solovyov", "Bogdanov", "Kuznetsov"
+    ];
+
+    const ROLES = [
+      "Físico Nuclear", "Técnico de Turbinas", "Operador de Control",
+      "Ingeniero Químico", "Inspector de Seguridad", "Mantenimiento Pesado"
+    ];
+
+    const SECTORS = [
+      { code: "A", name: "Sector A (Turbinas)" },
+      { code: "B", name: "Sector B (Núcleo)" },
+      { code: "C", name: "Sector C (Refrigeración)" },
+      { code: "D", name: "Sector D (Administración)" }
+    ];
+
+    const DAILY_ORDERS_POOL = [
+      {
+        id: "NONE",
+        code: "REG-00",
+        text: "SIN DIRECTIVAS EXTRA: Aplicar reglamento estándar de identidad, vigencia, sector y radiación.",
+        docType: null,
+        appliesTo: () => false
+      },
+      {
+        id: "DIR_14B_MED_SECTOR_B",
+        code: "DIR-14B",
+        text: "DIRECTIVA 14-B: Todo personal de INGENIERÍA o destinado al SECTOR B (Núcleo) debe presentar Certificado Médico Dosimétrico vigente.",
+        docType: "MEDICAL",
+        docTitle: "CERTIFICADO MÉDICO DOSIMÉTRICO",
+        docSubtitle: "SANIDAD SVETLOGORSK • FORM-M12",
+        docStamp: "SANIDAD SVETLOGORSK",
+        docDetail: "APTO PARA EXPOSICIÓN CONTROLADA",
+        appliesTo: (sectorCode, role) => sectorCode === "B" || role.includes("Ingeniero") || role.includes("Físico")
+      },
+      {
+        id: "DIR_22K_MED_GEIGER",
+        code: "DIR-22K",
+        text: "DIRECTIVA 22-K: Todo trabajador con lectura Geiger superior a 15 R/h (incluso dentro del límite permitido) debe portar Certificado Médico Dosimétrico.",
+        docType: "MEDICAL",
+        docTitle: "CERTIFICADO MÉDICO DOSIMÉTRICO",
+        docSubtitle: "SANIDAD SVETLOGORSK • FORM-M12",
+        docStamp: "SANIDAD SVETLOGORSK",
+        docDetail: "APTO PARA EXPOSICIÓN CONTROLADA",
+        appliesTo: (sectorCode, role, radiation) => radiation > 15
+      },
+      {
+        id: "DIR_09M_CARGO",
+        code: "DIR-09M",
+        text: "DIRECTIVA 09-M: Todo personal de LOGÍSTICA, TURBINAS o MANTENIMIENTO debe presentar Permiso de Carga Isotópica sellado.",
+        docType: "CARGO",
+        docTitle: "PERMISO DE CARGA ISOTÓPICA",
+        docSubtitle: "LOGÍSTICA INDUSTRIAL • FORM-C08",
+        docStamp: "CONTROL ISOTÓPICO",
+        docDetail: "CONTENEDOR SELLADO VERIFICADO",
+        appliesTo: (sectorCode, role) => role.includes("Mantenimiento") || role.includes("Turbinas") || sectorCode === "C"
+      },
+      {
+        id: "DIR_31S_BAN_SECTOR_C",
+        code: "DIR-31S",
+        text: "DIRECTIVA 31-S: Prohibido el acceso temporal al SECTOR C (Refrigeración). Denegar a cualquiera asignado al Sector C salvo visita VIP.",
+        docType: null,
+        bansSector: "C",
+        appliesTo: () => false
+      }
+    ];
+
+    const DIALOGUES_NORMAL = [
+      "Camarada inspector, aquí tiene mi documentación. El turno empieza pronto.",
+      "Dicen que Svetlogorsk aparecerá en los noticieros de toda la Unión.",
+      "Buenos días. Mis papeles fueron sellados esta mañana por el comando.",
+      "Por favor sea rápido, el ingeniero jefe nos espera en la sala de control."
+    ];
+
+    const DIALOGUES_RADIATION = [
+      "Vengo de revisar una válvula en el exterior... me siento un poco mareado.",
+      "¿Ese contador funciona bien? Solo estuve cerca de los contenedores del Sector C.",
+      "No me mire así, camarada, es solo sudor y polvo de carbón.",
+      "Necesito entrar ya, dejé mis herramientas junto al intercambiador."
+    ];
+
+    const DIALOGUES_SUSPICIOUS = [
+      "No mire tanto la foto, camarada... me afeité esta mañana antes de venir.",
+      "Soy nuevo en esta división, por eso quizás los papeles se ven distintos.",
+      "El comisario me dijo que podía pasar sin problemas. Apúrese.",
+      "¿Algún problema con mi pase? Todos mis documentos son auténticos."
+    ];
+
+    /* =========================================================================
+       GENERADOR DE RETRATOS SVG SOVIÉTICOS (7 TRAJES + RASGOS + ANIMACIÓN)
+       ========================================================================= */
+    function generatePortraitSVG(seedTraits, isBoothView = false) {
+      const {
+        skinColor,
+        hairColor,
+        outfitType = "civil",
+        hatType = "none",
+        hasGlasses = false,
+        hasBeard = false,
+        hasMustache = false,
+        hasScar = false,
+        uniformColor = "#384238",
+        isVIP = false,
+        isNervous = false
+      } = seedTraits;
+
+      // 1. Sombreros / Cascos / Gorras según traje o rasgo
+      let hatSVG = '';
+      if (hatType === 'ushanka') {
+        hatSVG = `
+          <rect x="28" y="14" width="64" height="26" rx="8" fill="#4a4640" stroke="#1a1816" stroke-width="2"/>
+          <rect x="24" y="28" width="14" height="34" rx="4" fill="#3b3833" stroke="#1a1816" stroke-width="2"/>
+          <rect x="82" y="28" width="14" height="34" rx="4" fill="#3b3833" stroke="#1a1816" stroke-width="2"/>
+          <polygon points="60,19 62,25 68,25 63,29 65,35 60,31 55,35 57,29 52,25 58,25" fill="#9e231b"/>
+        `;
+      } else if (hatType === 'engineer_helmet') {
+        hatSVG = `
+          <path d="M 27 36 Q 27 12 60 12 Q 93 12 93 36 Z" fill="#c98a1e" stroke="#1a1816" stroke-width="2"/>
+          <path d="M 48 13 L 48 34 M 60 12 L 60 34 M 72 13 L 72 34" stroke="#8f5f10" stroke-width="1.8"/>
+          <rect x="22" y="34" width="76" height="5" rx="2" fill="#9e6b14" stroke="#1a1816" stroke-width="1.5"/>
+          <rect x="53" y="20" width="14" height="10" rx="2" fill="#2d3133" stroke="#1a1816" stroke-width="1.5"/>
+          <circle cx="60" cy="25" r="3.2" fill="#e8e2c8"/>
+        `;
+      } else if (hatType === 'medic_cap') {
+        hatSVG = `
+          <path d="M 32 35 L 36 16 L 84 16 L 88 35 Z" fill="#f0ede6" stroke="#1a1816" stroke-width="2"/>
+          <rect x="58" y="20" width="4" height="11" fill="#9e231b"/>
+          <rect x="54.5" y="23.5" width="11" height="4" fill="#9e231b"/>
+        `;
+      } else if (hatType === 'military_cap' || hatType === 'officer') {
+        const capFill = hatType === 'military_cap' ? '#2c3d28' : '#1f3b28';
+        hatSVG = `
+          <path d="M 20 28 L 28 15 L 92 15 L 100 28 L 92 34 L 28 34 Z" fill="${capFill}" stroke="#141a14" stroke-width="2"/>
+          <rect x="28" y="29" width="64" height="5" fill="#7a1c16"/>
+          <rect x="26" y="34" width="68" height="4.5" rx="2" fill="#111411"/>
+          <polygon points="60,18 61.5,22.5 66,22.5 62.5,25 63.8,29 60,26.5 56.2,29 57.5,25 54,22.5 58.5,22.5" fill="#e59400"/>
+        `;
+      } else if (hatType === 'fedora') {
+        hatSVG = `
+          <path d="M 32 32 L 38 15 Q 60 12 82 15 L 88 32 Z" fill="#4a3f35" stroke="#1a1816" stroke-width="2"/>
+          <rect x="33" y="27" width="54" height="4.5" fill="#241e19"/>
+          <ellipse cx="60" cy="33" rx="44" ry="5" fill="#3d332a" stroke="#1a1816" stroke-width="1.8"/>
+        `;
+      } else if (hatType === 'cap') {
+        hatSVG = `
+          <path d="M 26 34 Q 60 10 94 34 Z" fill="#2c5e3b" stroke="#141a14" stroke-width="2"/>
+          <rect x="25" y="32" width="70" height="6" rx="2" fill="#181c18"/>
+          <circle cx="60" cy="24" r="4" fill="#9e231b"/>
+        `;
+      } else {
+        hatSVG = `
+          <path d="M 34 45 Q 34 20 60 20 Q 86 20 86 45 Q 75 32 60 32 Q 45 32 34 45 Z" fill="${hairColor}" stroke="#1a1816" stroke-width="2"/>
+        `;
+      }
+
+      // 2. Vestimenta (7 estilos distintos en SVG)
+      let torsoSVG = '';
+      if (outfitType === 'nbq') {
+        // Traje antirradiación NBQ amarillo-ocre con cuello reforzado y mascarilla colgando
+        torsoSVG = `
+          <path d="M 16 130 L 22 96 Q 60 87 98 96 L 104 130 Z" fill="#b89432" stroke="#141414" stroke-width="2"/>
+          <path d="M 36 93 Q 60 104 84 93 L 80 105 Q 60 114 40 105 Z" fill="#8c6d1f" stroke="#141414" stroke-width="1.5"/>
+          <line x1="60" y1="108" x2="60" y2="130" stroke="#5e4812" stroke-width="2"/>
+          <!-- Mascarilla respiratoria colgando en el pecho sin tapar la cara -->
+          <path d="M 44 96 Q 48 114 60 116 Q 72 114 76 96" fill="none" stroke="#262926" stroke-width="2"/>
+          <ellipse cx="60" cy="117" rx="11" ry="8" fill="#323632" stroke="#111" stroke-width="1.8"/>
+          <circle cx="60" cy="118" r="5" fill="#1c1f1c" stroke="#666" stroke-width="1"/>
+        `;
+      } else if (outfitType === 'lab') {
+        // Bata de laboratorio de élite blanca con bolsillo, bolígrafos y credencial
+        torsoSVG = `
+          <path d="M 18 130 L 24 98 Q 60 88 96 98 L 102 130 Z" fill="#e6e2d8" stroke="#141414" stroke-width="2"/>
+          <polygon points="46,94 60,118 74,94" fill="#3a4a54" stroke="#141414" stroke-width="1.5"/>
+          <polygon points="57,98 63,98 61,116 59,116" fill="#9e231b"/>
+          <line x1="60" y1="118" x2="60" y2="130" stroke="#9e998e" stroke-width="1.8"/>
+          <rect x="72" y="109" width="14" height="15" fill="#dcd7cc" stroke="#787368" stroke-width="1.2"/>
+          <line x1="75" y1="105" x2="75" y2="111" stroke="#9e231b" stroke-width="2"/>
+          <line x1="79" y1="105" x2="79" y2="111" stroke="#1e4d8c" stroke-width="2"/>
+          <rect x="33" y="105" width="11" height="7" rx="1" fill="#e59400" stroke="#141414" stroke-width="1"/>
+        `;
+      } else if (outfitType === 'engineer') {
+        // Overol azul oscuro de ingeniero/constructor con tirantes y manchas de hollín
+        torsoSVG = `
+          <path d="M 18 130 L 24 98 Q 60 88 96 98 L 102 130 Z" fill="#4f483e" stroke="#141414" stroke-width="2"/>
+          <path d="M 34 94 L 38 130 L 82 130 L 86 94 L 76 94 L 74 108 L 46 108 L 44 94 Z" fill="#263849" stroke="#141414" stroke-width="1.8"/>
+          <circle cx="42" cy="109" r="2.2" fill="#c98a1e"/>
+          <circle cx="78" cy="109" r="2.2" fill="#c98a1e"/>
+          <rect x="50" y="114" width="20" height="11" fill="#1d2b38" stroke="#141414" stroke-width="1.2"/>
+        `;
+      } else if (outfitType === 'medic') {
+        // Uniforme sanitario blanco con cruz roja
+        torsoSVG = `
+          <path d="M 18 130 L 24 98 Q 60 88 96 98 L 102 130 Z" fill="#f0ede6" stroke="#141414" stroke-width="2"/>
+          <path d="M 46 94 L 60 112 L 74 94" fill="none" stroke="#9e998e" stroke-width="1.8"/>
+          <rect x="75" y="109" width="4" height="12" fill="#9e231b"/>
+          <rect x="71" y="113" width="12" height="4" fill="#9e231b"/>
+        `;
+      } else if (outfitType === 'military') {
+        // Guerrera militar verde oliva con charreteras rojas, corbata y medallas
+        torsoSVG = `
+          <path d="M 18 130 L 24 98 Q 60 88 96 98 L 102 130 Z" fill="#2c3d28" stroke="#141414" stroke-width="2"/>
+          <polygon points="48,94 60,115 72,94" fill="#c7bfa8" stroke="#141414" stroke-width="1.5"/>
+          <polygon points="57,96 63,96 62,114 58,114" fill="#1f291c"/>
+          <polygon points="24,98 42,93 44,100 25,105" fill="#9e231b" stroke="#141414" stroke-width="1.2"/>
+          <polygon points="96,98 78,93 76,100 95,105" fill="#9e231b" stroke="#141414" stroke-width="1.2"/>
+          <rect x="33" y="108" width="14" height="6" fill="#9e231b" stroke="#141414" stroke-width="1"/>
+          <circle cx="37" cy="120" r="4" fill="#e59400" stroke="#141414" stroke-width="1"/>
+          <circle cx="46" cy="120" r="4" fill="#d4cfc3" stroke="#141414" stroke-width="1"/>
+        `;
+      } else if (outfitType === 'press') {
+        // Gabardina de corresponsal con cámara fotográfica colgada al pecho
+        torsoSVG = `
+          <path d="M 18 130 L 24 98 Q 60 88 96 98 L 102 130 Z" fill="#594a3c" stroke="#141414" stroke-width="2"/>
+          <polygon points="48,94 60,114 72,94" fill="#dfd5bc" stroke="#141414" stroke-width="1.5"/>
+          <!-- Correa y cámara Zorki soviética -->
+          <line x1="38" y1="93" x2="50" y2="112" stroke="#1c1917" stroke-width="2.5"/>
+          <line x1="82" y1="93" x2="70" y2="112" stroke="#1c1917" stroke-width="2.5"/>
+          <rect x="46" y="111" width="28" height="16" rx="2" fill="#242220" stroke="#111" stroke-width="1.5"/>
+          <rect x="46" y="111" width="28" height="4.5" fill="#b8b2a6"/>
+          <circle cx="60" cy="120" r="5.5" fill="#141414" stroke="#c4beb2" stroke-width="1.5"/>
+          <circle cx="60" cy="120" r="2.2" fill="#38bdf8" opacity="0.65"/>
+        `;
+      } else {
+        // Traje civil estándar
+        const vipMedalsSVG = isVIP ? `
+          <rect x="33" y="106" width="8" height="12" fill="#9e231b" stroke="#141414" stroke-width="1"/>
+          <circle cx="37" cy="120" r="4" fill="#e59400" stroke="#141414" stroke-width="1"/>
+        ` : '';
+        torsoSVG = `
+          <path d="M 18 130 L 24 98 Q 60 88 96 98 L 102 130 Z" fill="${uniformColor}" stroke="#141414" stroke-width="2"/>
+          <polygon points="48,94 60,114 72,94" fill="#dfd5bc" stroke="#141414" stroke-width="1.5"/>
+          ${vipMedalsSVG}
+        `;
+      }
+
+      const sootMarksSVG = outfitType === 'engineer' ? `
+        <ellipse cx="44" cy="68" rx="4" ry="2.2" fill="#2b2620" opacity="0.35"/>
+        <ellipse cx="74" cy="73" rx="3.5" ry="2" fill="#2b2620" opacity="0.3"/>
+      ` : '';
+
+      const beardSVG = hasBeard ? `
+        <path d="M 40 72 Q 40 94 60 94 Q 80 94 80 72 L 74 72 Q 60 82 46 72 Z" fill="${hairColor}" opacity="0.92"/>
+      ` : '';
+
+      const mustacheSVG = hasMustache ? `
+        <path d="M 47 72 Q 60 67 73 72 L 71 75 Q 60 71 49 75 Z" fill="${hairColor}" />
+      ` : '';
+
+      const scarSVG = hasScar ? `
+        <line x1="69" y1="62" x2="77" y2="75" stroke="#8a2c24" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="71" y1="65" x2="75" y2="63" stroke="#8a2c24" stroke-width="1.3"/>
+        <line x1="73" y1="71" x2="77" y2="69" stroke="#8a2c24" stroke-width="1.3"/>
+      ` : '';
+
+      const glassesSVG = hasGlasses ? `
+        <circle cx="49" cy="56" r="8" fill="rgba(200,230,220,0.22)" stroke="#1a1816" stroke-width="2.2"/>
+        <circle cx="71" cy="56" r="8" fill="rgba(200,230,220,0.22)" stroke="#1a1816" stroke-width="2.2"/>
+        <line x1="57" y1="56" x2="63" y2="56" stroke="#1a1816" stroke-width="2.2"/>
+      ` : '';
+
+      const sweatSVG = (isBoothView && isNervous) ? `
+        <path class="svg-sweat-drop" d="M 79 44 Q 82 49 79 52 Q 76 49 79 44 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="0.8"/>
+      ` : '';
+
+      const blinkClass = isBoothView ? 'svg-eye-blink' : '';
+
+      return `
+        <svg viewBox="0 0 120 130" class="w-full h-full">
+          ${torsoSVG}
+          <rect x="51" y="80" width="18" height="16" fill="${skinColor}" stroke="#1a1816" stroke-width="1.5"/>
+          <rect x="37" y="30" width="46" height="56" rx="18" fill="${skinColor}" stroke="#1a1816" stroke-width="2"/>
+          <line x1="43" y1="49" x2="54" y2="50" stroke="#1a1816" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="66" y1="50" x2="77" y2="49" stroke="#1a1816" stroke-width="2.5" stroke-linecap="round"/>
+          <g class="${blinkClass}">
+            <circle cx="49" cy="56" r="2.5" fill="#1a1816"/>
+            <circle cx="71" cy="56" r="2.5" fill="#1a1816"/>
+          </g>
+          <polyline points="60,55 57,67 62,67" fill="none" stroke="#1a1816" stroke-width="1.8"/>
+          <line x1="52" y1="77" x2="68" y2="77" stroke="#1a1816" stroke-width="2" stroke-linecap="round"/>
+          ${sootMarksSVG}
+          ${beardSVG}
+          ${mustacheSVG}
+          ${scarSVG}
+          ${glassesSVG}
+          ${sweatSVG}
+          ${hatSVG}
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       GENERADOR DE TRABAJADORES, NUEVOS TRAJES Y 6 PERSONAJES VIP
+       ========================================================================= */
+    function generateWorker() {
+      const currentDate = getDayDateObj(GameState.day);
+
+      // Evento VIP aleatorio a partir del Día 2 (en turno 2 o 4, con 6 personajes VIP distintos)
+      const isVipSlot = (GameState.day >= 2 && (GameState.workerIndex === 1 || GameState.workerIndex === 3) && Math.random() < 0.36);
+      if (isVipSlot) {
+        const vipPool = [
+          // 1. Comisario L. Kaganovich
+          () => {
+            const traits = {
+              skinColor: "#d4a684",
+              hairColor: "#2b241d",
+              outfitType: "military",
+              hatType: "officer",
+              hasGlasses: false,
+              hasBeard: false,
+              hasMustache: true,
+              hasScar: false,
+              isVIP: true,
+              isNervous: false
+            };
+            const isValidToday = Math.random() < 0.45;
+            return {
+              isVIP: true,
+              vipLabel: "COMISARIO DEL PARTIDO",
+              fullName: "Comisario L. Kaganovich",
+              role: "Jefe de Seguridad Estatal",
+              serial: "KGB-001",
+              boothTraits: traits,
+              photoTraits: traits,
+              caseType: isValidToday ? "VALID" : "INVALID_DOCS",
+              idName: "Comisario L. Kaganovich",
+              permitName: "Comisario L. Kaganovich",
+              expiryDate: `${currentDate.dayOfMonth + 15}/11/54`,
+              permitDate: isValidToday ? currentDate.short : `${String(Math.max(1, currentDate.dayOfMonth - 1)).padStart(2, '0')}/10/54`,
+              sectorObj: { code: "B", name: "Sector B (Núcleo)" },
+              idStamp: "MINISTERIO DE ENERGÍA",
+              permitStamp: "SECTOR-09 VERIFICADO",
+              hasValidUVMark: true,
+              uvForgedDoc: null,
+              discrepancyCategory: isValidToday ? "NONE" : "EXPIRED_DOC",
+              specialDocData: {
+                title: "CERTIFICADO MÉDICO DOSIMÉTRICO",
+                subtitle: "SANIDAD SVETLOGORSK • FORM-M12",
+                stamp: "SANIDAD SVETLOGORSK",
+                holder: "Comisario L. Kaganovich",
+                expiryDate: `${currentDate.dayOfMonth + 15}/11/54`,
+                detail: "APTO PARA EXPOSICIÓN CONTROLADA"
+              },
+              radiation: 12,
+              anomalyReason: isValidToday ? "" : "Incluso el Comisario debe cumplir el reglamento: su Orden de Turno tiene fecha de ayer.",
+              dialogue: "Inspector. Soy la voz al otro lado de tu teléfono. Revisemos si aplicas el reglamento sin temblar.",
+              bribeOffer: 0,
+              bribeHandled: false,
+              forgottenNote: Math.random() < 0.5 ? FORGOTTEN_NOTES_POOL[4] : null
+            };
+          },
+          // 2. Dr. Arkadi Morozov
+          () => {
+            const traits = {
+              skinColor: "#e8c5a8",
+              hairColor: "#6e685f",
+              outfitType: "lab",
+              hatType: "none",
+              hasGlasses: true,
+              hasBeard: true,
+              hasMustache: false,
+              hasScar: false,
+              isVIP: true,
+              isNervous: true
+            };
+            const isRadioactive = Math.random() < 0.65;
+            return {
+              isVIP: true,
+              vipLabel: "CIENTÍFICO DE ÉLITE",
+              fullName: "Dr. Arkadi Morozov",
+              role: "Director de Física Nuclear",
+              serial: "ACAD-07",
+              boothTraits: traits,
+              photoTraits: traits,
+              caseType: isRadioactive ? "RADIATION" : "VALID",
+              idName: "Dr. Arkadi Morozov",
+              permitName: "Dr. Arkadi Morozov",
+              expiryDate: `${currentDate.dayOfMonth + 20}/12/54`,
+              permitDate: currentDate.short,
+              sectorObj: { code: "B", name: "Sector B (Núcleo)" },
+              idStamp: "MINISTERIO DE ENERGÍA",
+              permitStamp: "SECTOR-09 VERIFICADO",
+              hasValidUVMark: true,
+              uvForgedDoc: null,
+              discrepancyCategory: isRadioactive ? "RADIATION" : "NONE",
+              specialDocData: {
+                title: "CERTIFICADO MÉDICO DOSIMÉTRICO",
+                subtitle: "SANIDAD SVETLOGORSK • FORM-M12",
+                stamp: "SANIDAD SVETLOGORSK",
+                holder: "Dr. Arkadi Morozov",
+                expiryDate: `${currentDate.dayOfMonth + 15}/12/54`,
+                detail: "APTO PARA EXPOSICIÓN CONTROLADA"
+              },
+              radiation: isRadioactive ? 64 : 22,
+              anomalyReason: isRadioactive ? "El Dr. Morozov porta muestras sin blindaje (64 R/h). Protocolo exige Descontaminación." : "",
+              dialogue: "¡Rápido, camarada! Traigo cálculos críticos del experimento de enriquecimiento. No me haga perder tiempo.",
+              bribeOffer: 0,
+              bribeHandled: false,
+              forgottenNote: FORGOTTEN_NOTES_POOL[0]
+            };
+          },
+          // 3. Dra. Elena Voronova
+          () => {
+            const traits = {
+              skinColor: "#e8c5a8",
+              hairColor: "#4a3b2c",
+              outfitType: "medic",
+              hatType: "medic_cap",
+              hasGlasses: true,
+              hasBeard: false,
+              hasMustache: false,
+              hasScar: false,
+              isVIP: true,
+              isNervous: true
+            };
+            const hasValidPermit = Math.random() < 0.45;
+            return {
+              isVIP: true,
+              vipLabel: "DIRECTORA HOSPITAL Nº 2",
+              fullName: "Dra. Elena Voronova",
+              role: "Jefa de Medicina Radiológica",
+              serial: "MED-002",
+              boothTraits: traits,
+              photoTraits: traits,
+              caseType: hasValidPermit ? "VALID" : "INVALID_DOCS",
+              idName: "Dra. Elena Voronova",
+              permitName: "Dra. Elena Voronova",
+              expiryDate: `${currentDate.dayOfMonth + 18}/11/54`,
+              permitDate: currentDate.short,
+              sectorObj: { code: "D", name: "Sector D (Administración)" },
+              idStamp: hasValidPermit ? "MINISTERIO DE ENERGÍA" : "MINISTERIO DE ENEGRÍA",
+              permitStamp: "SECTOR-09 VERIFICADO",
+              hasValidUVMark: hasValidPermit,
+              uvForgedDoc: hasValidPermit ? null : "ID",
+              discrepancyCategory: hasValidPermit ? "NONE" : "UV_FORGERY",
+              specialDocData: {
+                title: "CERTIFICADO MÉDICO DOSIMÉTRICO",
+                subtitle: "SANIDAD SVETLOGORSK • FORM-M12",
+                stamp: "SANIDAD SVETLOGORSK",
+                holder: "Dra. Elena Voronova",
+                expiryDate: `${currentDate.dayOfMonth + 18}/11/54`,
+                detail: "APTO PARA EXPOSICIÓN CONTROLADA"
+              },
+              radiation: 16,
+              anomalyReason: hasValidPermit ? "" : "El pase de la Dra. Voronova presenta sello falsificado y carece de marca UV oficial.",
+              dialogue: "Buenos días, inspector. Vengo del Hospital Cerrado Nº 2 para revisar los expedientes dosimétricos del turno nocturno.",
+              bribeOffer: 0,
+              bribeHandled: false,
+              forgottenNote: FORGOTTEN_NOTES_POOL[5]
+            };
+          },
+          // 4. General-Mayor Viktor Sokolov
+          () => {
+            const traits = {
+              skinColor: "#c99775",
+              hairColor: "#6e685f",
+              outfitType: "military",
+              hatType: "military_cap",
+              hasGlasses: false,
+              hasBeard: false,
+              hasMustache: true,
+              hasScar: true,
+              isVIP: true,
+              isNervous: false
+            };
+            const validOrders = Math.random() < 0.5;
+            return {
+              isVIP: true,
+              vipLabel: "DEFENSA CIVIL • EJÉRCITO ROJO",
+              fullName: "General Viktor Sokolov",
+              role: "Comandante de Perímetro",
+              serial: "DEF-004",
+              boothTraits: traits,
+              photoTraits: traits,
+              caseType: validOrders ? "VALID" : "INVALID_DOCS",
+              idName: "General Viktor Sokolov",
+              permitName: "General Viktor Sokolov",
+              expiryDate: `${currentDate.dayOfMonth + 25}/12/54`,
+              permitDate: currentDate.short,
+              sectorObj: { code: "A", name: "Sector A (Turbinas)" },
+              idStamp: "MINISTERIO DE ENERGÍA",
+              permitStamp: "SECTOR-09 VERIFICADO",
+              hasValidUVMark: true,
+              uvForgedDoc: null,
+              discrepancyCategory: validOrders ? "NONE" : "MISSING_SPECIAL_DOC",
+              specialDocData: validOrders ? {
+                title: "PERMISO DE CARGA ISOTÓPICA",
+                subtitle: "LOGÍSTICA INDUSTRIAL • FORM-C08",
+                stamp: "CONTROL ISOTÓPICO",
+                holder: "General Viktor Sokolov",
+                expiryDate: `${currentDate.dayOfMonth + 10}/11/54`,
+                detail: "CONTENEDOR SELLADO VERIFICADO"
+              } : null,
+              radiation: 19,
+              anomalyReason: validOrders ? "" : "El General Sokolov no presenta Permiso de Carga Isotópica reglamentario.",
+              dialogue: "Firmes, camarada. Defensa Civil supervisa hoy la integridad estructural del perímetro interior de Svetlogorsk.",
+              bribeOffer: 0,
+              bribeHandled: false,
+              forgottenNote: FORGOTTEN_NOTES_POOL[6]
+            };
+          },
+          // 5. Lev Orlov (Corresponsal de Pravda)
+          () => {
+            const traits = {
+              skinColor: "#e0b899",
+              hairColor: "#2b241d",
+              outfitType: "press",
+              hatType: "fedora",
+              hasGlasses: true,
+              hasBeard: false,
+              hasMustache: false,
+              hasScar: false,
+              isVIP: true,
+              isNervous: true
+            };
+            const hasValidPass = Math.random() < 0.35;
+            return {
+              isVIP: true,
+              vipLabel: "CORRESPONSAL DE PRAVDA",
+              fullName: "Lev Orlov",
+              role: "Fotógrafo Enviado de Moscú",
+              serial: "PRV-1954",
+              boothTraits: traits,
+              photoTraits: traits,
+              caseType: hasValidPass ? "VALID" : "INVALID_DOCS",
+              idName: "Lev Orlov",
+              permitName: "Lev Orlov",
+              expiryDate: hasValidPass ? `${currentDate.dayOfMonth + 5}/11/54` : `${String(Math.max(1, currentDate.dayOfMonth - 2)).padStart(2, '0')}/10/54`,
+              permitDate: currentDate.short,
+              sectorObj: { code: "A", name: "Sector A (Turbinas)" },
+              idStamp: "MINISTERIO DE ENERGÍA",
+              permitStamp: "SECTOR-09 VERIFICADO",
+              hasValidUVMark: hasValidPass,
+              uvForgedDoc: hasValidPass ? null : "PERMIT",
+              discrepancyCategory: hasValidPass ? "NONE" : "UV_FORGERY",
+              specialDocData: null,
+              radiation: 10,
+              anomalyReason: hasValidPass ? "" : "El pase de prensa de Lev Orlov está vencido y no tiene autorización UV vigente.",
+              dialogue: "¡Saludos desde Moscú! Vengo a fotografiar los reactores de Svetlogorsk para la portada dominical de Pravda.",
+              bribeOffer: 0,
+              bribeHandled: false,
+              forgottenNote: FORGOTTEN_NOTES_POOL[7]
+            };
+          },
+          // 6. Pavel Gromov (Ingeniero Veterano del Núcleo 4)
+          () => {
+            const traits = {
+              skinColor: "#d4a684",
+              hairColor: "#4a3b2c",
+              outfitType: "engineer",
+              hatType: "engineer_helmet",
+              hasGlasses: false,
+              hasBeard: true,
+              hasMustache: true,
+              hasScar: false,
+              isVIP: true,
+              isNervous: true
+            };
+            const isRadHigh = Math.random() < 0.45;
+            return {
+              isVIP: true,
+              vipLabel: "INGENIERO VETERANO • NÚCLEO 4",
+              fullName: "Pavel Gromov",
+              role: "Constructor Jefe de Reactores",
+              serial: "ENG-009",
+              boothTraits: traits,
+              photoTraits: traits,
+              caseType: isRadHigh ? "RADIATION" : "VALID",
+              idName: "Pavel Gromov",
+              permitName: "Pavel Gromov",
+              expiryDate: `${currentDate.dayOfMonth + 14}/11/54`,
+              permitDate: currentDate.short,
+              sectorObj: { code: "B", name: "Sector B (Núcleo)" },
+              idStamp: "MINISTERIO DE ENERGÍA",
+              permitStamp: "SECTOR-09 VERIFICADO",
+              hasValidUVMark: true,
+              uvForgedDoc: null,
+              discrepancyCategory: isRadHigh ? "RADIATION" : "NONE",
+              specialDocData: {
+                title: "CERTIFICADO MÉDICO DOSIMÉTRICO",
+                subtitle: "SANIDAD SVETLOGORSK • FORM-M12",
+                stamp: "SANIDAD SVETLOGORSK",
+                holder: "Pavel Gromov",
+                expiryDate: `${currentDate.dayOfMonth + 14}/11/54`,
+                detail: "APTO PARA EXPOSICIÓN CONTROLADA"
+              },
+              radiation: isRadHigh ? 58 : 24,
+              anomalyReason: isRadHigh ? "Pavel Gromov regresa del Núcleo 4 con 58 R/h. Requiere Descontaminación." : "",
+              dialogue: "Llevo desde que pusimos el primer ladrillo de esta planta, camarada. Las válvulas del Núcleo 4 no descansan ni de noche.",
+              bribeOffer: 0,
+              bribeHandled: false,
+              forgottenNote: FORGOTTEN_NOTES_POOL[8]
+            };
+          }
+        ];
+
+        return vipPool[Math.floor(Math.random() * vipPool.length)]();
+      }
+
+      // Trabajador regular procedural
+      const firstName = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+      const lastName = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+      const fullName = `${firstName} ${lastName}`;
+      const role = ROLES[Math.floor(Math.random() * ROLES.length)];
+      const serial = `SV-${Math.floor(1000 + Math.random() * 8999)}`;
+
+      const skinTones = ["#e0b899", "#d4a684", "#c99775", "#e8c5a8"];
+      const hairColors = ["#2b241d", "#4a3b2c", "#6e685f", "#1c1a18"];
+      const uniforms = ["#384238", "#42464d", "#5c4938", "#2d353d"];
+
+      const validSectorsList = SECTORS.filter(s => GameState.allowedSectors.includes(s.code));
+      let sectorObj = validSectorsList.length > 0
+        ? validSectorsList[Math.floor(Math.random() * validSectorsList.length)]
+        : SECTORS[0];
+
+      // Asignar traje y gorro acorde al cargo o sector
+      let outfitType = "civil";
+      let hatType = ["none", "ushanka", "cap"][Math.floor(Math.random() * 3)];
+
+      if (role.includes("Físico") || role.includes("Químico")) {
+        outfitType = Math.random() < 0.75 ? "lab" : "civil";
+        hatType = outfitType === "lab" ? "none" : hatType;
+      } else if (role.includes("Mantenimiento") || role.includes("Turbinas")) {
+        outfitType = Math.random() < 0.75 ? "engineer" : "civil";
+        hatType = outfitType === "engineer" ? "engineer_helmet" : hatType;
+      } else if (role.includes("Seguridad")) {
+        outfitType = Math.random() < 0.65 ? "military" : "civil";
+        hatType = outfitType === "military" ? "military_cap" : hatType;
+      } else if (sectorObj.code === "B" || sectorObj.code === "C") {
+        outfitType = Math.random() < 0.65 ? "nbq" : "civil";
+        hatType = outfitType === "nbq" ? "none" : hatType;
+      }
+
+      const roll = Math.random();
+      let caseType = "VALID";
+      if (roll < 0.38) caseType = "VALID";
+      else if (roll < 0.62) caseType = "RADIATION";
+      else caseType = "INVALID_DOCS";
+
+      const baseTraits = {
+        skinColor: skinTones[Math.floor(Math.random() * skinTones.length)],
+        hairColor: hairColors[Math.floor(Math.random() * hairColors.length)],
+        outfitType,
+        hatType,
+        hasGlasses: Math.random() < 0.35,
+        hasBeard: Math.random() < 0.28,
+        hasMustache: Math.random() < 0.30,
+        hasScar: Math.random() < 0.22,
+        uniformColor: uniforms[Math.floor(Math.random() * uniforms.length)],
+        isVIP: false,
+        isNervous: Math.random() < 0.15
+      };
+
+      const boothTraits = { ...baseTraits };
+      const photoTraits = { ...baseTraits, isNervous: false };
+
+      let idName = fullName;
+      let permitName = fullName;
+      const validExpiryDay = Math.min(31, currentDate.dayOfMonth + Math.floor(4 + Math.random() * 14));
+      let expiryDate = `${String(validExpiryDay).padStart(2, '0')}/10/54`;
+      let permitDate = currentDate.short;
+      let idStamp = "MINISTERIO DE ENERGÍA";
+      let permitStamp = "SECTOR-09 VERIFICADO";
+      let hasValidUVMark = true;
+      let uvForgedDoc = null;
+      let discrepancyCategory = "NONE";
+      let radiation = Math.floor(4 + Math.random() * 24);
+      let anomalyReason = "";
+      let dialogue = DIALOGUES_NORMAL[Math.floor(Math.random() * DIALOGUES_NORMAL.length)];
+
+      // Evaluar si aplica la Orden del Día
+      const order = GameState.currentDailyOrder;
+      const requiresSpecialDoc = order && order.docType && order.appliesTo(sectorObj.code, role, radiation);
+      let specialDocData = null;
+
+      if (requiresSpecialDoc) {
+        const docExpiryDay = Math.min(31, currentDate.dayOfMonth + Math.floor(3 + Math.random() * 12));
+        specialDocData = {
+          title: order.docTitle,
+          subtitle: order.docSubtitle,
+          stamp: order.docStamp,
+          holder: fullName,
+          expiryDate: `${String(docExpiryDay).padStart(2, '0')}/10/54`,
+          detail: order.docDetail
+        };
+      }
+
+      if (caseType === "RADIATION") {
+        radiation = Math.floor(GameState.radiationLimit + 4 + Math.random() * 38);
+        dialogue = DIALOGUES_RADIATION[Math.floor(Math.random() * DIALOGUES_RADIATION.length)];
+        discrepancyCategory = "RADIATION";
+        anomalyReason = `Radiación crítica detectada (${radiation} R/h >= ${GameState.radiationLimit} R/h).`;
+        if (order && order.docType && order.appliesTo(sectorObj.code, role, radiation) && !specialDocData) {
+          const docExpiryDay = Math.min(31, currentDate.dayOfMonth + 6);
+          specialDocData = {
+            title: order.docTitle,
+            subtitle: order.docSubtitle,
+            stamp: order.docStamp,
+            holder: fullName,
+            expiryDate: `${String(docExpiryDay).padStart(2, '0')}/10/54`,
+            detail: order.docDetail
+          };
+        }
+      } else if (caseType === "INVALID_DOCS") {
+        dialogue = DIALOGUES_SUSPICIOUS[Math.floor(Math.random() * DIALOGUES_SUSPICIOUS.length)];
+        const forceUVToday = GameState.day >= 3 && !GameState.dayUvForgerySpawned && GameState.workerIndex >= 1;
+
+        if (forceUVToday || (GameState.day >= 3 && Math.random() < 0.42)) {
+          hasValidUVMark = false;
+          GameState.dayUvForgerySpawned = true;
+          discrepancyCategory = "UV_FORGERY";
+          if (Math.random() < 0.5) {
+            uvForgedDoc = "ID";
+            anomalyReason = "Falsificación UV: El Pase de Identidad carece del sello ultravioleta del Ministerio.";
+          } else {
+            uvForgedDoc = "PERMIT";
+            anomalyReason = "Falsificación UV: La Orden de Turno tiene sello ultravioleta adulterado/ausente.";
+          }
+        } else if (requiresSpecialDoc && Math.random() < 0.45) {
+          const docFlaw = Math.floor(Math.random() * 3);
+          if (docFlaw === 0) {
+            specialDocData = null;
+            discrepancyCategory = "MISSING_SPECIAL_DOC";
+            anomalyReason = `Incumple ${order.code}: Falta el ${order.docTitle} obligatorio.`;
+          } else if (docFlaw === 1) {
+            const expiredDocDay = Math.max(1, currentDate.dayOfMonth - Math.floor(1 + Math.random() * 4));
+            specialDocData.expiryDate = `${String(expiredDocDay).padStart(2, '0')}/10/54`;
+            discrepancyCategory = "INVALID_SPECIAL_DOC";
+            anomalyReason = `Incumple ${order.code}: El ${order.docTitle} está vencido (${specialDocData.expiryDate}).`;
+          } else {
+            specialDocData.detail = "EXPIRADO / NO APTO";
+            discrepancyCategory = "INVALID_SPECIAL_DOC";
+            anomalyReason = `Incumple ${order.code}: El ${order.docTitle} indica estado NO APTO.`;
+          }
+        } else if (Math.random() < 0.32) {
+          // Impostor con rostro distinto a la foto
+          discrepancyCategory = "FACE_MISMATCH";
+          const traitSwap = Math.floor(Math.random() * 3);
+          if (traitSwap === 0) {
+            boothTraits.hasGlasses = !photoTraits.hasGlasses;
+            anomalyReason = "Discrepancia facial: el uso de gafas no coincide con la foto del Pase.";
+          } else if (traitSwap === 1) {
+            boothTraits.hasBeard = !photoTraits.hasBeard;
+            anomalyReason = "Discrepancia facial: el vello facial (barba) no coincide con la foto del Pase.";
+          } else {
+            boothTraits.hasScar = !photoTraits.hasScar;
+            anomalyReason = "Discrepancia facial: cicatriz en el rostro no coincide con la foto del Pase.";
+          }
+        } else {
+          const flawType = Math.floor(Math.random() * 4);
+          if (flawType === 0) {
+            const expiredDay = Math.max(1, currentDate.dayOfMonth - Math.floor(1 + Math.random() * 5));
+            expiryDate = `${String(expiredDay).padStart(2, '0')}/10/54`;
+            discrepancyCategory = "EXPIRED_DOC";
+            anomalyReason = `Pase de identidad vencido (${expiryDate}).`;
+          } else if (flawType === 1) {
+            idStamp = "MINISTERIO DE ENEGRÍA";
+            discrepancyCategory = "FAKE_STAMP";
+            anomalyReason = `Sello oficial falsificado ("MINISTERIO DE ENEGRÍA").`;
+          } else if (flawType === 2) {
+            const fakeLast = LAST_NAMES.find(l => l !== lastName) || "Karpov";
+            permitName = `${firstName} ${fakeLast}`;
+            discrepancyCategory = "NAME_MISMATCH";
+            anomalyReason = `El nombre en la Orden (${permitName}) no coincide con el Pase (${idName}).`;
+          } else {
+            const closedSectors = SECTORS.filter(s => !GameState.allowedSectors.includes(s.code));
+            if (closedSectors.length > 0) {
+              sectorObj = closedSectors[0];
+              discrepancyCategory = "BANNED_SECTOR";
+              anomalyReason = `El ${sectorObj.name} está clausurado por orden del Manual/Comisariado.`;
+            } else {
+              permitDate = `${String(Math.max(1, currentDate.dayOfMonth - 1)).padStart(2, '0')}/10/54`;
+              discrepancyCategory = "EXPIRED_DOC";
+              anomalyReason = `La Orden de Turno corresponde a una fecha pasada (${permitDate}).`;
+            }
+          }
+        }
+      }
+
+      // 42% de probabilidad de ofrecer soborno si tiene documentos inválidos
+      let bribeOffer = 0;
+      if (caseType === "INVALID_DOCS" && Math.random() < 0.42) {
+        bribeOffer = [20, 25, 30][Math.floor(Math.random() * 3)];
+      }
+
+      // 28% de probabilidad de dejar olvidada una nota confidencial sobre Svetlogorsk
+      let forgottenNote = null;
+      if (Math.random() < 0.28) {
+        forgottenNote = FORGOTTEN_NOTES_POOL[Math.floor(Math.random() * FORGOTTEN_NOTES_POOL.length)];
+      }
+
+      return {
+        isVIP: false,
+        vipLabel: null,
+        fullName,
+        role,
+        serial,
+        boothTraits,
+        photoTraits,
+        caseType,
+        discrepancyCategory,
+        idName,
+        permitName,
+        expiryDate,
+        permitDate,
+        sectorObj,
+        idStamp,
+        permitStamp,
+        hasValidUVMark,
+        uvForgedDoc,
+        specialDocData,
+        radiation,
+        anomalyReason,
+        dialogue,
+        bribeOffer,
+        bribeHandled: false,
+        forgottenNote
+      };
+    }
+
+    /* =========================================================================
+       ESTADO GLOBAL Y FUNCIONES AUXILIARES DE SVETLOGORSK
+       ========================================================================= */
+    const DAILY_EARNINGS_RAID_LIMIT = 135;
+
+    const GameState = {
+      day: 1,
+      workerIndex: 0,
+      workersPerDay: 6,
+      totalProcessed: 0,
+      rubles: 55,
+      prevDayRubles: 55,
+      dailyEarnings: 0,
+      dailyFines: 0,
+      reactorInstability: 10,
+      partySuspicion: 0,
+      allowedSectors: ["A", "B", "C", "D"],
+      radiationLimit: 50,
+      currentDailyOrder: DAILY_ORDERS_POOL[0],
+      vipImmunityName: null,
+      currentWorker: null,
+      selectedInk: "APPROVE",
+      isTransitioning: false,
+      interrogatedCurrent: false,
+      dayUvForgerySpawned: false,
+      uvActive: false,
+      activeNote: null,
+      collectedNotes: [],
+      yodoPills: 0,
+      hasCoffeeThermos: false,
+      giftSentTonight: false,
+      daysWithoutHeat: 0,
+      daysWithoutFood: 0,
+      familyStatus: "ESTABLE",
+      familyMorale: "ALTA",
+      phoneTimer: null,
+      phonePendingCall: null
+    };
+
+    function getDayDateObj(dayNumber) {
+      const dayOfMonth = 13 + dayNumber;
+      const dStr = String(dayOfMonth).padStart(2, '0');
+      return {
+        dayOfMonth,
+        short: `${dStr}/10/54`,
+        label: `${dStr} OCT 1954`
+      };
+    }
+
+    function getWorkersQuotaForDay(dayNumber) {
+      return 6 + Math.floor((dayNumber - 1) / 5) * 2;
+    }
+
+    function selectInkPad(mode) {
+      GameState.selectedInk = mode;
+      const padApp = document.getElementById("pad-approve");
+      const padDen = document.getElementById("pad-deny");
+      if (mode === "APPROVE") {
+        padApp.classList.add("ink-pad-active");
+        padDen.classList.remove("ink-pad-active");
+      } else {
+        padDen.classList.add("ink-pad-active");
+        padApp.classList.remove("ink-pad-active");
+      }
+
+      document.querySelectorAll(".soviet-paper[id^='doc-']").forEach(doc => {
+        if (doc.id === "doc-manual") return;
+        doc.classList.remove("stamp-cursor-approve", "stamp-cursor-deny");
+        doc.classList.add(mode === "APPROVE" ? "stamp-cursor-approve" : "stamp-cursor-deny");
+      });
+    }
+
+    function clearPlayerStamps() {
+      document.querySelectorAll(".player-ink-mark").forEach(el => el.remove());
+    }
+
+    function stampDocument(event, docId) {
+      if (!GameState.currentWorker || GameState.isTransitioning) return;
+      const docEl = document.getElementById(docId);
+      if (!docEl) return;
+
+      SoundFX.playPhysicalStamp();
+
+      const rect = docEl.getBoundingClientRect();
+      const x = Math.max(12, Math.min(rect.width - 115, event.clientX - rect.left - 55));
+      const y = Math.max(12, Math.min(rect.height - 36, event.clientY - rect.top - 16));
+      const rot = (Math.random() * 14 - 7).toFixed(1);
+
+      const mark = document.createElement("div");
+      const isApprove = GameState.selectedInk === "APPROVE";
+      mark.className = `player-ink-mark ${isApprove ? "player-ink-approve" : "player-ink-deny"}`;
+      mark.style.left = `${x}px`;
+      mark.style.top = `${y}px`;
+      mark.style.setProperty("--rot", `${rot}deg`);
+      mark.style.transform = `rotate(${rot}deg)`;
+      mark.textContent = isApprove ? "APROBADO" : "DENEGADO";
+
+      docEl.appendChild(mark);
+      resolveDecision(GameState.selectedInk);
+    }
+
+    function handleBribe(accept) {
+      const w = GameState.currentWorker;
+      if (!w || w.bribeOffer <= 0 || w.bribeHandled || GameState.isTransitioning) return;
+
+      w.bribeHandled = true;
+      const bribeBox = document.getElementById("bribe-box");
+      const banner = document.getElementById("feedback-banner");
+
+      if (accept) {
+        SoundFX.playCoinClink();
+        GameState.rubles += w.bribeOffer;
+        GameState.dailyEarnings += w.bribeOffer;
+        GameState.partySuspicion = Math.min(100, GameState.partySuspicion + 10);
+        banner.textContent = `[SOBORNO ACEPTADO +${w.bribeOffer} RUB]: Guardaste el efectivo. Sospecha del Partido +10%.`;
+        banner.style.borderColor = "#e59400";
+        banner.style.color = "#e59400";
+      } else {
+        SoundFX.playPhysicalStamp();
+        banner.textContent = `[SOBORNO RECHAZADO]: Devolviste el sobre por la ranura. Historial limpio.`;
+        banner.style.borderColor = "#33ff66";
+        banner.style.color = "#33ff66";
+      }
+
+      bribeBox.classList.add("hidden");
+      updateHUD();
+    }
+
+    function usePotassiumIodide() {
+      if (GameState.yodoPills <= 0) return;
+      GameState.yodoPills--;
+      GameState.reactorInstability = Math.max(0, GameState.reactorInstability - 15);
+      SoundFX.playCoinClink();
+
+      const banner = document.getElementById("feedback-banner");
+      banner.textContent = `[💊 YODURO DE POTASIO]: Profilaxis administrada. Inestabilidad del Reactor reducida (-15%).`;
+      banner.style.borderColor = "#33ff66";
+      banner.style.color = "#33ff66";
+      updateHUD();
+    }
+
+    function updateUVLampAvailability() {
+      const btn = document.getElementById("btn-toggle-uv");
+      const desk = document.getElementById("inspection-desk");
+      if (GameState.day >= 3) {
+        btn.disabled = false;
+        btn.textContent = GameState.uvActive ? "🔦 LÁMPARA UV: ENCENDIDA" : "🔦 LÁMPARA UV: APAGADA";
+        btn.className = GameState.uvActive
+          ? "industrial-btn bg-[#6d28d9] text-white px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold tracking-wide cursor-pointer"
+          : "industrial-btn bg-[#3d413d] hover:bg-[#4b504b] text-[#c4b5fd] px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold tracking-wide cursor-pointer";
+      } else {
+        GameState.uvActive = false;
+        desk.classList.remove("uv-mode");
+        btn.disabled = true;
+        btn.textContent = "🔒 LÁMPARA UV: DISPONIBLE DESDE DÍA 3 (EQUIPO DEL MINISTERIO)";
+        btn.className = "industrial-btn bg-[#2b2d2b] text-[#8e897f] px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold tracking-wide cursor-pointer";
+      }
+    }
+
+    function toggleUVLamp() {
+      if (GameState.day < 3) return;
+      SoundFX.playGeigerClick();
+      GameState.uvActive = !GameState.uvActive;
+      const desk = document.getElementById("inspection-desk");
+      if (GameState.uvActive) {
+        desk.classList.add("uv-mode");
+      } else {
+        desk.classList.remove("uv-mode");
+      }
+      updateUVLampAvailability();
+    }
+
+    function interrogateWorker() {
+      const w = GameState.currentWorker;
+      if (!w || GameState.isTransitioning || GameState.interrogatedCurrent) return;
+
+      GameState.interrogatedCurrent = true;
+      SoundFX.playInterrogate();
+
+      const btn = document.getElementById("btn-interrogate");
+      btn.disabled = true;
+      btn.innerHTML = `<span>✔</span> INTERROGADO`;
+
+      const dialogueEl = document.getElementById("worker-dialogue");
+      const banner = document.getElementById("feedback-banner");
+      const hasVipImmunity = GameState.vipImmunityName === w.fullName;
+
+      // Evaluar si existe alguna anomalía real (solo para reacciones internas, sin revelarlo en la UI)
+      let activeCategory = w.discrepancyCategory;
+      if (w.radiation >= GameState.radiationLimit) {
+        activeCategory = "RADIATION";
+      } else if (!GameState.allowedSectors.includes(w.sectorObj.code) && !hasVipImmunity) {
+        activeCategory = "BANNED_SECTOR";
+      } else if (hasVipImmunity && w.caseType === "INVALID_DOCS") {
+        activeCategory = "NONE";
+      }
+
+      const isActuallyGuilty = activeCategory !== "NONE" && w.caseType !== "VALID";
+
+      // Sudor ocasional y ambiguo (22% tanto en inocentes nerviosos como en culpables)
+      if (!w.boothTraits.isNervous && Math.random() < 0.22) {
+        w.boothTraits.isNervous = true;
+        document.getElementById("worker-portrait-container").innerHTML = generatePortraitSVG(w.boothTraits, true);
+      }
+
+      const silentOrRefusalQuotes = w.isVIP
+        ? [
+            "No voy a someterme a un interrogatorio de garita, inspector. Revise mis credenciales oficiales y cumpla su orden.",
+            "¿Insinúa algo contra mi cargo en Svetlogorsk? No tengo nada más que declarar.",
+            "(El funcionario guarda silencio y golpea impaciente el mostrador con los dedos)."
+          ]
+        : [
+            "No tengo obligación de darle explicaciones personales, camarada. Revise los papeles y selle.",
+            "¿Por qué tantas preguntas? Tengo el turno encima y no voy a responder insinuaciones.",
+            "(El trabajador guarda silencio y evita responder mientras sostiene su pase contra el vidrio).",
+            "Pregúntele al departamento de personal si tiene dudas. Yo solo cumplo mi horario."
+          ];
+
+      const convincingLieQuotes = [
+        "Todo en mi expediente fue verificado hoy mismo por el Departamento de Personal. No hay ninguna irregularidad.",
+        "Llevo meses trabajando en Svetlogorsk sin una sola observación. Mis credenciales están completamente en regla.",
+        "Acabo de pasar por el control administrativo y sanitario sin ningún inconveniente, camarada.",
+        "Mis sellos y autorizaciones fueron emitidos esta mañana antes del cambio de turno. Puede revisarlos."
+      ];
+
+      const innocentDefensiveQuotes = [
+        "¿Por qué me interroga así? Le juro que no hice nada malo... solo quiero llegar a mi puesto.",
+        "Es la primera vez que me cuestionan en la ventanilla... todo debería estar en orden, ¿verdad?",
+        "Cumplo estrictamente con las normas de Svetlogorsk. Puede verificar cada sello y fecha.",
+        "No tengo nada que ocultar, inspector. Pase el contador Geiger si lo considera necesario."
+      ];
+
+      const neutralLogs = [
+        `[INTERROGATORIO]: Declaración de ${w.fullName} registrada en bitácora. Coteja los documentos.`,
+        `[INTERROGATORIO]: ${w.fullName} respondió al cuestionamiento reglamentario.`,
+        `[INTERROGATORIO]: El sujeto se mostró reservado ante las preguntas de control.`
+      ];
+
+      let responseQuote = "";
+      let bannerNote = neutralLogs[Math.floor(Math.random() * neutralLogs.length)];
+
+      // Caso 1: El trabajador es INOCENTE (puede responder normal, ponerse a la defensiva o negarse a hablar)
+      if (!isActuallyGuilty) {
+        const roll = Math.random();
+        if (roll < 0.35) {
+          responseQuote = silentOrRefusalQuotes[Math.floor(Math.random() * silentOrRefusalQuotes.length)];
+          bannerNote = `[INTERROGATORIO]: ${w.fullName} se negó a ampliar su declaración.`;
+        } else {
+          responseQuote = innocentDefensiveQuotes[Math.floor(Math.random() * innocentDefensiveQuotes.length)];
+        }
+
+        dialogueEl.textContent = `"${responseQuote}"`;
+        banner.textContent = bannerNote;
+        banner.style.borderColor = "#c4b59b";
+        banner.style.color = "#dcd0b8";
+        return;
+      }
+
+      // Caso 2: El trabajador es CULPABLE (puede mentir con calma, negarse a responder o dejar escapar una excusa)
+      const behaviorRoll = Math.random();
+
+      if (behaviorRoll < 0.42) {
+        // 42% Miente con total convicción asegurando que todo es legal
+        responseQuote = convincingLieQuotes[Math.floor(Math.random() * convincingLieQuotes.length)];
+      } else if (behaviorRoll < 0.72) {
+        // 30% Se niega a responder o guarda silencio
+        responseQuote = silentOrRefusalQuotes[Math.floor(Math.random() * silentOrRefusalQuotes.length)];
+        bannerNote = `[INTERROGATORIO]: ${w.fullName} evadió las preguntas y se negó a responder.`;
+      } else {
+        // 28% Da una excusa ambigua o intenta resolver/sobornar bajo presión
+        if (activeCategory === "MISSING_SPECIAL_DOC") {
+          const order = GameState.currentDailyOrder;
+          if (order && order.docType && Math.random() < 0.45) {
+            const currentDate = getDayDateObj(GameState.day);
+            const docExpiryDay = Math.min(31, currentDate.dayOfMonth + 8);
+            w.specialDocData = {
+              title: order.docTitle,
+              subtitle: order.docSubtitle,
+              stamp: order.docStamp,
+              holder: w.fullName,
+              expiryDate: `${String(docExpiryDay).padStart(2, '0')}/10/54`,
+              detail: order.docDetail
+            };
+            w.caseType = "VALID";
+            w.discrepancyCategory = "NONE";
+            w.anomalyReason = "";
+
+            document.getElementById("doc-special-subtitle").textContent = w.specialDocData.subtitle;
+            document.getElementById("doc-special-title").textContent = w.specialDocData.title;
+            document.getElementById("doc-special-holder").textContent = w.specialDocData.holder;
+            document.getElementById("doc-special-expiry").textContent = w.specialDocData.expiryDate;
+            document.getElementById("doc-special-stamp").textContent = w.specialDocData.stamp;
+            const detailEl = document.getElementById("doc-special-detail");
+            detailEl.textContent = w.specialDocData.detail;
+            detailEl.style.color = "#1e6b34";
+            document.getElementById("doc-special").classList.remove("hidden");
+
+            const secondaryRow = document.getElementById("secondary-docs-row");
+            secondaryRow.classList.remove("hidden");
+            if (w.forgottenNote) {
+              secondaryRow.classList.add("sm:grid-cols-2");
+            }
+
+            responseQuote = "¡Aguarde, camarada! Lo tenía doblado en el fondo de mi maletín. Aquí está el anexo.";
+            bannerNote = `[INTERROGATORIO]: ${w.fullName} entregó un documento adicional desde su maletín.`;
+          } else {
+            responseQuote = "Entregué toda la carpeta que me dieron en administración... no me pidieron ningún papel extra.";
+          }
+        } else if (activeCategory === "RADIATION") {
+          responseQuote = "Los dosímetros de la entrada siempre marcan de más por la humedad del túnel, camarada.";
+        } else if (activeCategory === "UV_FORGERY") {
+          responseQuote = "En la oficina del Sector D se quedaron sin tinta especial ayer, pero mi pase es oficial.";
+        } else if (activeCategory === "FACE_MISMATCH") {
+          responseQuote = "La fotografía es de hace varios inviernos, camarada, la gente cambia con el frío de aquí.";
+        } else {
+          responseQuote = "En administración me dijeron que podía ingresar con este comprobante sin problemas.";
+        }
+
+        // Posibilidad puntual de deslizar soborno si aún no había ofrecido uno
+        if (w.bribeOffer === 0 && !w.bribeHandled && Math.random() < 0.25) {
+          w.bribeOffer = 25;
+          document.getElementById("bribe-amount-badge").textContent = `+${w.bribeOffer} RUB`;
+          document.getElementById("bribe-box").classList.remove("hidden");
+          bannerNote = `[INTERROGATORIO]: Tras el cuestionamiento, el sujeto deslizó un sobre por la ranura.`;
+        }
+      }
+
+      dialogueEl.textContent = `"${responseQuote}"`;
+      banner.textContent = bannerNote;
+      banner.style.borderColor = "#c4b59b";
+      banner.style.color = "#dcd0b8";
+    }
+
+    function showDailyNewspaper(dayNumber) {
+      const dateObj = getDayDateObj(dayNumber);
+      const editionIndex = dayNumber <= NEWSPAPER_EDITIONS.length
+        ? dayNumber - 1
+        : ((dayNumber - 1) % NEWSPAPER_EDITIONS.length);
+      const edition = NEWSPAPER_EDITIONS[editionIndex];
+
+      document.getElementById("news-edition-meta").textContent = `EDICIÓN Nº ${String(dayNumber).padStart(3, '0')} • ${dateObj.label}`;
+      document.getElementById("news-headline").textContent = edition.headline;
+      document.getElementById("news-body-1").textContent = edition.body1;
+      document.getElementById("news-body-2").textContent = edition.body2;
+      document.getElementById("news-caption").textContent = edition.caption;
+      document.getElementById("news-footer-motto").textContent = edition.motto;
+
+      document.getElementById("newspaper-modal").classList.remove("hidden");
+    }
+
+    function openCurrentNewspaper() {
+      SoundFX.playPhysicalStamp();
+      showDailyNewspaper(GameState.day);
+    }
+
+    /* =========================================================================
+       VISOR DE NOTAS CONFIDENCIALES Y ARCHIVO DE EVIDENCIAS
+       ========================================================================= */
+    function openNoteModal() {
+      const note = GameState.activeNote;
+      if (!note) return;
+
+      SoundFX.playPhysicalStamp();
+      document.getElementById("note-modal-tag").textContent = note.tag;
+      document.getElementById("note-modal-content").textContent = note.fullText;
+
+      const uvSecretBox = document.getElementById("note-modal-uv-secret");
+      if (GameState.uvActive && note.uvSecret) {
+        uvSecretBox.textContent = `🔦 ${note.uvSecret}`;
+        uvSecretBox.classList.remove("hidden");
+      } else {
+        uvSecretBox.classList.add("hidden");
+      }
+
+      document.getElementById("note-modal").classList.remove("hidden");
+    }
+
+    function closeNoteModal() {
+      const note = GameState.activeNote;
+      if (note) {
+        const alreadySaved = GameState.collectedNotes.some(n => n.id === note.id);
+        if (!alreadySaved) {
+          GameState.collectedNotes.push({
+            ...note,
+            uvUnlocked: GameState.uvActive
+          });
+        } else if (GameState.uvActive) {
+          const existing = GameState.collectedNotes.find(n => n.id === note.id);
+          if (existing) existing.uvUnlocked = true;
+        }
+        renderEvidenceArchive();
+      }
+      document.getElementById("note-modal").classList.add("hidden");
+    }
+
+    function renderEvidenceArchive() {
+      const countEl = document.getElementById("evidence-tab-count");
+      const container = document.getElementById("evidence-list-container");
+      if (countEl) countEl.textContent = GameState.collectedNotes.length;
+      if (!container) return;
+
+      if (GameState.collectedNotes.length === 0) {
+        container.innerHTML = `
+          <div class="text-xs italic text-[#5c3a21] p-4 text-center bg-[#d6c7ab] rounded border border-dashed border-[#8a7b63]">
+            Aún no has recogido notas confidenciales en tu escritorio. Haz clic en los papeles arrugados que olviden los trabajadores.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = GameState.collectedNotes.map(n => `
+        <div class="bg-[#efe7d1] p-2.5 rounded border border-[#8a7b63] text-xs space-y-1">
+          <div class="flex justify-between items-center border-b border-[#cbbba0] pb-1">
+            <strong class="text-[#9e231b] text-[10px] uppercase">${n.tag}</strong>
+            <span class="text-[9px] font-mono text-[#5c3a21]">ARCHIVO SVETLOGORSK</span>
+          </div>
+          <p class="italic text-[#1f1c18] text-[11px] leading-snug whitespace-pre-line">${n.fullText}</p>
+          ${n.uvUnlocked && n.uvSecret ? `<div class="text-[10px] font-mono text-[#1d4ed8] bg-[#dbeafe] px-2 py-1 rounded border border-[#93c5fd]">🔦 ${n.uvSecret}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       CONTADOR GEIGER Y LÍNEA TELEFÓNICA DEL COMISARIADO
+       ========================================================================= */
+    function scanGeiger() {
+      const w = GameState.currentWorker;
+      if (!w || GameState.isTransitioning) return;
+
+      const btn = document.getElementById("btn-scan-geiger");
+      btn.disabled = true;
+
+      const digitalEl = document.getElementById("geiger-digital");
+      const warnEl = document.getElementById("geiger-warning-text");
+      const ledEl = document.getElementById("geiger-status-led");
+      const needleEl = document.getElementById("geiger-needle");
+
+      digitalEl.textContent = "MIDIENDO...";
+      warnEl.textContent = "CALIBRANDO TUBO";
+      warnEl.style.color = "#e59400";
+
+      const scanTime = GameState.hasCoffeeThermos ? 320 : 780;
+      const tickCount = GameState.hasCoffeeThermos ? 3 : 6;
+      let ticks = 0;
+
+      const tickTimer = setInterval(() => {
+        SoundFX.playGeigerClick();
+        const jitterAngle = -75 + Math.random() * 95;
+        needleEl.setAttribute("transform", `rotate(${jitterAngle.toFixed(1)}, 110, 95)`);
+        ticks++;
+        if (ticks >= tickCount) {
+          clearInterval(tickTimer);
+        }
+      }, Math.floor(scanTime / tickCount));
+
+      setTimeout(() => {
+        clearInterval(tickTimer);
+        btn.disabled = false;
+
+        const rad = w.radiation;
+        const clamped = Math.max(0, Math.min(100, rad));
+        const finalAngle = -75 + (clamped / 100) * 150;
+        needleEl.setAttribute("transform", `rotate(${finalAngle.toFixed(1)}, 110, 95)`);
+
+        digitalEl.textContent = `${rad} R/h`;
+
+        if (rad >= GameState.radiationLimit) {
+          SoundFX.playAlarm();
+          digitalEl.style.color = "#ff5555";
+          warnEl.textContent = `PELIGRO (>= ${GameState.radiationLimit} R/h)`;
+          warnEl.style.color = "#ff5555";
+          ledEl.style.backgroundColor = "#9e231b";
+        } else {
+          SoundFX.playGeigerClick();
+          digitalEl.style.color = "#33ff66";
+          warnEl.textContent = "NIVEL SEGURO";
+          warnEl.style.color = "#33ff66";
+          ledEl.style.backgroundColor = "#2c5e3b";
+        }
+      }, scanTime);
+    }
+
+    function schedulePhoneEventForDay() {
+      if (GameState.phoneTimer) {
+        clearTimeout(GameState.phoneTimer);
+        GameState.phoneTimer = null;
+      }
+      GameState.phonePendingCall = null;
+
+      const phoneBox = document.getElementById("phone-box");
+      const phoneStatus = document.getElementById("phone-status");
+      const phoneTranscript = document.getElementById("phone-transcript");
+      const btnAnswer = document.getElementById("btn-answer-phone");
+
+      phoneBox.classList.remove("ringing");
+      phoneStatus.textContent = "EN LÍNEA";
+      phoneStatus.className = "text-[9px] px-1.5 py-0.5 rounded bg-[#2b2d2b] text-[#8e897f]";
+      phoneTranscript.textContent = "Sin transmisiones entrantes. Mantenga la vigilancia en Svetlogorsk.";
+      btnAnswer.disabled = true;
+
+      if (GameState.day < 2 || Math.random() > 0.68) return;
+
+      const possibleCalls = [
+        {
+          transcript: "\"Atención Garita 04. El núcleo opera a máxima potencia. El límite máximo de radiación se reduce a 35 R/h por el resto del día.\"",
+          apply: () => {
+            GameState.radiationLimit = 35;
+            document.getElementById("manual-rad-limit").textContent = "MAX 35 R/h";
+            const noteEl = document.getElementById("manual-special-note");
+            noteEl.textContent = "⚠ ORDEN TELEFÓNICA: LÍMITE DE RADIACIÓN BAJADO A 35 R/h.";
+            noteEl.classList.remove("hidden");
+          }
+        },
+        {
+          transcript: "\"Orden directa del Comisariado: Fuga menor detectada en el Sector D. Clausure el acceso al Sector D inmediatamente.\"",
+          apply: () => {
+            GameState.allowedSectors = GameState.allowedSectors.filter(s => s !== "D");
+            document.getElementById("manual-sectors").textContent = GameState.allowedSectors.join(", ");
+            const noteEl = document.getElementById("manual-special-note");
+            noteEl.textContent = "⚠ ORDEN TELEFÓNICA: SECTOR D CLAUSURADO TEMPORALMENTE.";
+            noteEl.classList.remove("hidden");
+          }
+        }
+      ];
+
+      GameState.phonePendingCall = possibleCalls[Math.floor(Math.random() * possibleCalls.length)];
+
+      GameState.phoneTimer = setTimeout(() => {
+        if (!GameState.phonePendingCall) return;
+        SoundFX.startPhoneRing();
+        phoneBox.classList.add("ringing");
+        phoneStatus.textContent = "LLAMADA ENTRANTE";
+        phoneStatus.className = "text-[9px] px-1.5 py-0.5 rounded bg-[#e59400] text-black font-bold";
+        phoneTranscript.textContent = "☎️ ¡RING! Línea directa del Comisariado solicitando respuesta...";
+        btnAnswer.disabled = false;
+      }, 4500);
+    }
+
+    function answerPhoneCall() {
+      if (!GameState.phonePendingCall) return;
+      SoundFX.stopPhoneRing();
+      SoundFX.playPhysicalStamp();
+
+      const call = GameState.phonePendingCall;
+      GameState.phonePendingCall = null;
+
+      const phoneBox = document.getElementById("phone-box");
+      const phoneStatus = document.getElementById("phone-status");
+      const phoneTranscript = document.getElementById("phone-transcript");
+      const btnAnswer = document.getElementById("btn-answer-phone");
+
+      phoneBox.classList.remove("ringing");
+      phoneStatus.textContent = "ORDEN RECIBIDA";
+      phoneStatus.className = "text-[9px] px-1.5 py-0.5 rounded bg-[#2c5e3b] text-[#33ff66] font-bold";
+      phoneTranscript.textContent = call.transcript;
+      btnAnswer.disabled = true;
+
+      call.apply();
+    }
+
+    /* =========================================================================
+       FLUJO DE JORNADA, INSPECCIÓN Y RESOLUCIÓN DE DECISIONES
+       ========================================================================= */
+    function updateHUD() {
+      const dateObj = getDayDateObj(GameState.day);
+      document.getElementById("hud-date").textContent = `DÍA ${GameState.day} — ${dateObj.label}`;
+      const currentNum = Math.min(GameState.workersPerDay, GameState.workerIndex + 1);
+      document.getElementById("hud-progress").textContent = `TURNO: ${currentNum} / ${GameState.workersPerDay} TRABAJADORES`;
+
+      const yodoBtn = document.getElementById("btn-use-yodo");
+      yodoBtn.textContent = `💊 YODO (x${GameState.yodoPills})`;
+      yodoBtn.disabled = GameState.yodoPills <= 0;
+
+      const coffeeBadge = document.getElementById("hud-coffee-badge");
+      if (GameState.hasCoffeeThermos) {
+        coffeeBadge.classList.remove("hidden");
+      } else {
+        coffeeBadge.classList.add("hidden");
+      }
+
+      const famEl = document.getElementById("hud-family");
+      famEl.textContent = GameState.familyStatus;
+      famEl.style.color = GameState.familyStatus === "ESTABLE" ? "#33ff66" : "#ff6b6b";
+
+      document.getElementById("hud-rubles").textContent = `${GameState.rubles} RUB`;
+
+      const rVal = Math.max(0, Math.min(100, GameState.reactorInstability));
+      document.getElementById("hud-reactor-text").textContent = `${rVal}%`;
+      document.getElementById("hud-reactor-bar").style.width = `${rVal}%`;
+
+      const pVal = Math.max(0, Math.min(100, GameState.partySuspicion));
+      document.getElementById("hud-party-text").textContent = `${pVal}%`;
+      document.getElementById("hud-party-bar").style.width = `${pVal}%`;
+    }
+
+    function startDay(dayNumber) {
+      GameState.day = dayNumber;
+      GameState.workerIndex = 0;
+      GameState.workersPerDay = getWorkersQuotaForDay(dayNumber);
+      GameState.prevDayRubles = GameState.rubles;
+      GameState.dailyEarnings = 0;
+      GameState.dailyFines = 0;
+      GameState.dayUvForgerySpawned = false;
+      GameState.vipImmunityName = null;
+      GameState.radiationLimit = 50;
+      GameState.allowedSectors = ["A", "B", "C", "D"];
+
+      // Seleccionar Orden del Día (Día 1 usa reglamento estándar, Día 2+ rota directivas)
+      if (dayNumber === 1) {
+        GameState.currentDailyOrder = DAILY_ORDERS_POOL[0];
+      } else {
+        const idx = ((dayNumber - 1) % (DAILY_ORDERS_POOL.length - 1)) + 1;
+        GameState.currentDailyOrder = DAILY_ORDERS_POOL[idx];
+      }
+
+      if (GameState.currentDailyOrder.bansSector) {
+        GameState.allowedSectors = GameState.allowedSectors.filter(
+          s => s !== GameState.currentDailyOrder.bansSector
+        );
+      }
+
+      const dateObj = getDayDateObj(dayNumber);
+      document.getElementById("manual-date-badge").textContent = dateObj.label;
+      document.getElementById("manual-sectors").textContent = GameState.allowedSectors.join(", ");
+      document.getElementById("manual-rad-limit").textContent = `MAX ${GameState.radiationLimit} R/h`;
+      document.getElementById("manual-uv-rule").textContent = dayNumber >= 3
+        ? "Foto y Sello UV"
+        : "Foto debe coincidir";
+
+      document.getElementById("manual-daily-order-code").textContent = GameState.currentDailyOrder.code;
+      document.getElementById("manual-daily-order-text").textContent = GameState.currentDailyOrder.text;
+
+      const specialNoteEl = document.getElementById("manual-special-note");
+      specialNoteEl.classList.add("hidden");
+      specialNoteEl.textContent = "";
+
+      updateUVLampAvailability();
+      updateHUD();
+      schedulePhoneEventForDay();
+
+      const nextW = generateWorker();
+      loadWorker(nextW);
+      showDailyNewspaper(dayNumber);
+    }
+
+    function loadWorker(worker) {
+      GameState.currentWorker = worker;
+      GameState.isTransitioning = false;
+      GameState.interrogatedCurrent = false;
+      clearPlayerStamps();
+
+      const badgeEl = document.getElementById("booth-badge");
+      if (worker.isVIP) {
+        badgeEl.textContent = worker.vipLabel || "VISITA VIP";
+        badgeEl.className = "text-[10px] bg-[#362c18] px-2 py-0.5 rounded text-[#e59400] border border-[#e59400] font-bold";
+      } else {
+        badgeEl.textContent = "SUJETO EN CABINA";
+        badgeEl.className = "text-[10px] bg-[#161917] px-2 py-0.5 rounded text-[#33ff66] border border-[#2c5e3b]";
+      }
+
+      document.getElementById("worker-portrait-container").innerHTML = generatePortraitSVG(worker.boothTraits, true);
+      document.getElementById("worker-name-plate").textContent = worker.fullName;
+      document.getElementById("worker-dialogue").textContent = `"${worker.dialogue}"`;
+
+      const bribeBox = document.getElementById("bribe-box");
+      if (worker.bribeOffer > 0 && !worker.bribeHandled) {
+        document.getElementById("bribe-amount-badge").textContent = `+${worker.bribeOffer} RUB`;
+        bribeBox.classList.remove("hidden");
+      } else {
+        bribeBox.classList.add("hidden");
+      }
+
+      const btnInterrogate = document.getElementById("btn-interrogate");
+      btnInterrogate.disabled = false;
+      btnInterrogate.innerHTML = `<span>❗</span> INTERROGAR`;
+
+      const btnGeiger = document.getElementById("btn-scan-geiger");
+      btnGeiger.disabled = false;
+
+      // Reiniciar dosímetro visual
+      document.getElementById("geiger-needle").setAttribute("transform", "rotate(-75, 110, 95)");
+      const digitalEl = document.getElementById("geiger-digital");
+      digitalEl.textContent = "--- R/h";
+      digitalEl.style.color = "#33ff66";
+      const warnEl = document.getElementById("geiger-warning-text");
+      warnEl.textContent = "SIN ESCANEAR";
+      warnEl.style.color = "#33ff66";
+      document.getElementById("geiger-status-led").style.backgroundColor = "#2c5e3b";
+
+      // Pase de Identidad
+      document.getElementById("doc-id-serial").textContent = worker.serial;
+      document.getElementById("doc-id-photo").innerHTML = generatePortraitSVG(worker.photoTraits, false);
+      document.getElementById("doc-id-name").textContent = worker.idName;
+      document.getElementById("doc-id-role").textContent = worker.role;
+      document.getElementById("doc-id-expiry").textContent = worker.expiryDate;
+      document.getElementById("doc-id-stamp").textContent = worker.idStamp;
+
+      const idUvEl = document.getElementById("doc-id-uv-mark");
+      if (!worker.hasValidUVMark && worker.uvForgedDoc === "ID") {
+        idUvEl.className = "uv-watermark-box uv-invalid-glow mb-1";
+        idUvEl.textContent = "[ ⚠ SIN SELLO UV / FALSIFICADO ]";
+      } else {
+        idUvEl.className = "uv-watermark-box uv-valid-glow mb-1";
+        idUvEl.textContent = "[ ⚛ SELLO UV: URSS-ATÓMICO 1954 ]";
+      }
+
+      // Orden de Turno
+      document.getElementById("doc-permit-name").textContent = worker.permitName;
+      document.getElementById("doc-permit-sector").textContent = worker.sectorObj.name;
+      document.getElementById("doc-permit-date").textContent = worker.permitDate;
+      document.getElementById("doc-permit-stamp").textContent = worker.permitStamp;
+
+      const permitUvEl = document.getElementById("doc-permit-uv-mark");
+      if (!worker.hasValidUVMark && worker.uvForgedDoc === "PERMIT") {
+        permitUvEl.className = "uv-watermark-box uv-invalid-glow mb-1";
+        permitUvEl.textContent = "[ ⚠ SELLO UV ALTERADO: S-00 ]";
+      } else {
+        permitUvEl.className = "uv-watermark-box uv-valid-glow mb-1";
+        permitUvEl.textContent = "[ ☢ SELLO UV: CENTRAL S-09 OK ]";
+      }
+
+      // Documentos secundarios (Anexo especial y Nota confidencial olvidada)
+      const secondaryRow = document.getElementById("secondary-docs-row");
+      const specialDocEl = document.getElementById("doc-special");
+      const noteCardEl = document.getElementById("forgotten-note-card");
+
+      const hasSpecial = Boolean(worker.specialDocData);
+      const hasNote = Boolean(worker.forgottenNote);
+
+      if (hasSpecial) {
+        document.getElementById("doc-special-subtitle").textContent = worker.specialDocData.subtitle;
+        document.getElementById("doc-special-title").textContent = worker.specialDocData.title;
+        document.getElementById("doc-special-holder").textContent = worker.specialDocData.holder;
+        document.getElementById("doc-special-expiry").textContent = worker.specialDocData.expiryDate;
+        document.getElementById("doc-special-stamp").textContent = worker.specialDocData.stamp;
+        const detailEl = document.getElementById("doc-special-detail");
+        detailEl.textContent = worker.specialDocData.detail;
+        detailEl.style.color = worker.specialDocData.detail.includes("NO APTO") ? "#9e231b" : "#1e6b34";
+        specialDocEl.classList.remove("hidden");
+      } else {
+        specialDocEl.classList.add("hidden");
+      }
+
+      if (hasNote) {
+        GameState.activeNote = worker.forgottenNote;
+        document.getElementById("forgotten-note-preview").textContent = worker.forgottenNote.preview;
+        document.getElementById("forgotten-note-uv-preview").textContent = `🔦 ${worker.forgottenNote.uvSecret}`;
+        noteCardEl.classList.remove("hidden");
+      } else {
+        GameState.activeNote = null;
+        noteCardEl.classList.add("hidden");
+      }
+
+      if (hasSpecial || hasNote) {
+        secondaryRow.classList.remove("hidden");
+        if (hasSpecial && hasNote) {
+          secondaryRow.classList.add("sm:grid-cols-2");
+        } else {
+          secondaryRow.classList.remove("sm:grid-cols-2");
+        }
+      } else {
+        secondaryRow.classList.add("hidden");
+        secondaryRow.classList.remove("sm:grid-cols-2");
+      }
+
+      selectInkPad(GameState.selectedInk);
+      updateHUD();
+    }
+
+    function resolveDecision(decision) {
+      const w = GameState.currentWorker;
+      if (!w || GameState.isTransitioning) return;
+      GameState.isTransitioning = true;
+
+      const isRadioactive = w.radiation >= GameState.radiationLimit;
+      const hasVipImmunity = GameState.vipImmunityName === w.fullName;
+      const isSectorBanned = !GameState.allowedSectors.includes(w.sectorObj.code) ||
+        (GameState.currentDailyOrder && GameState.currentDailyOrder.bansSector === w.sectorObj.code && !w.isVIP);
+
+      let expectedDecision = "APPROVE";
+      let failureDetail = "";
+
+      if (isRadioactive) {
+        expectedDecision = "DECON";
+        failureDetail = `Radiación peligrosa (${w.radiation} R/h >= ${GameState.radiationLimit} R/h) requería Descontaminación.`;
+      } else if (hasVipImmunity) {
+        expectedDecision = "APPROVE";
+      } else if (w.caseType === "INVALID_DOCS" || isSectorBanned) {
+        expectedDecision = "DENY";
+        failureDetail = isSectorBanned && !w.anomalyReason
+          ? `El ${w.sectorObj.name} estaba clausurado hoy.`
+          : (w.anomalyReason || "Documentación irregular detectada.");
+      }
+
+      const banner = document.getElementById("feedback-banner");
+
+      if (decision === expectedDecision) {
+        SoundFX.playCoinClink();
+        const reward = 15;
+        GameState.rubles += reward;
+        GameState.dailyEarnings += reward;
+
+        const actionLabel = decision === "APPROVE"
+          ? "acceso autorizado"
+          : (decision === "DENY" ? "acceso denegado correctamente" : `enviado a Descontaminación (${w.radiation} R/h)`);
+
+        banner.textContent = `[CORRECTO +${reward} RUB]: ${w.fullName} — ${actionLabel}.`;
+        banner.style.borderColor = "#33ff66";
+        banner.style.color = "#33ff66";
+      } else {
+        SoundFX.playAlarm();
+        const fine = 10;
+        GameState.rubles = Math.max(0, GameState.rubles - fine);
+        GameState.dailyFines += fine;
+
+        if (decision === "APPROVE" && isRadioactive) {
+          GameState.reactorInstability = Math.min(100, GameState.reactorInstability + 22);
+          GameState.partySuspicion = Math.min(100, GameState.partySuspicion + 10);
+        } else if (decision === "APPROVE") {
+          GameState.partySuspicion = Math.min(100, GameState.partySuspicion + 16);
+        } else if (decision === "DECON" && !isRadioactive) {
+          GameState.partySuspicion = Math.min(100, GameState.partySuspicion + 14);
+          failureDetail = `${w.fullName} solo tenía ${w.radiation} R/h (no requería Descontaminación).`;
+        } else {
+          GameState.partySuspicion = Math.min(100, GameState.partySuspicion + 12);
+          failureDetail = `Todos los documentos y lecturas de ${w.fullName} estaban en regla.`;
+        }
+
+        banner.textContent = `[SANCIÓN -${fine} RUB]: Error con ${w.fullName}. ${failureDetail}`;
+        banner.style.borderColor = "#ff6b6b";
+        banner.style.color = "#ff6b6b";
+      }
+
+      updateHUD();
+
+      if (GameState.reactorInstability >= 100) {
+        triggerGameOver(
+          "FUSIÓN DEL NÚCLEO EN SVETLOGORSK",
+          "La contaminación acumulada desestabilizó los reactores del Sector-09."
+        );
+        return;
+      }
+
+      if (GameState.partySuspicion >= 100) {
+        triggerGameOver(
+          "DETENIDO POR SEGURIDAD DEL ESTADO",
+          "El Comisariado ha revocado tus credenciales por negligencia grave en la garita."
+        );
+        return;
+      }
+
+      setTimeout(() => {
+        GameState.workerIndex++;
+        GameState.totalProcessed++;
+
+        if (GameState.workerIndex >= GameState.workersPerDay) {
+          openNightEconomyModal();
+        } else {
+          loadWorker(generateWorker());
+        }
+      }, 1150);
+    }
+
+    /* =========================================================================
+       FASE NOCTURNA: DEPARTAMENTO ESTATAL 4B
+       ========================================================================= */
+    function switchAptTab(tabName) {
+      const tabs = ["family", "market", "evidence"];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`apt-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "industrial-btn bg-[#2c5e3b] text-white py-2 px-2 rounded font-propaganda text-[11px] sm:text-xs cursor-pointer";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "industrial-btn bg-[#5c3a21] text-[#dfd5bc] py-2 px-2 rounded font-propaganda text-[11px] sm:text-xs cursor-pointer";
+        }
+      });
+    }
+
+    function openNightEconomyModal() {
+      SoundFX.stopPhoneRing();
+      if (GameState.phoneTimer) {
+        clearTimeout(GameState.phoneTimer);
+        GameState.phoneTimer = null;
+      }
+
+      GameState.hasCoffeeThermos = false;
+      GameState.giftSentTonight = false;
+
+      document.getElementById("econ-title").textContent = `DEPARTAMENTO ESTATAL 4B — NOCHE DÍA ${GameState.day}`;
+      document.getElementById("econ-prev-rubles").textContent = `${GameState.prevDayRubles} RUB`;
+      document.getElementById("econ-earned").textContent = `+${GameState.dailyEarnings} RUB (Lím: ${DAILY_EARNINGS_RAID_LIMIT})`;
+      document.getElementById("econ-fines").textContent = `-${GameState.dailyFines} RUB`;
+
+      // Verificar Redada Nocturna por ganancias excesivas en el turno
+      const raidBanner = document.getElementById("night-raid-banner");
+      if (GameState.dailyEarnings > DAILY_EARNINGS_RAID_LIMIT) {
+        const confiscated = Math.min(GameState.rubles, 35);
+        GameState.rubles -= confiscated;
+        GameState.partySuspicion = Math.min(100, GameState.partySuspicion + 15);
+        raidBanner.innerHTML = `🚨 <strong>REDADA DOMICILIARIA DEL COMITÉ:</strong> Ganaste <strong>${GameState.dailyEarnings} RUB</strong> hoy (superando el límite de ${DAILY_EARNINGS_RAID_LIMIT} RUB). Patrullas confiscaron <strong>${confiscated} RUB</strong> sin justificar (+15% Sospecha).`;
+        raidBanner.classList.remove("hidden");
+        SoundFX.playAlarm();
+        updateHUD();
+      } else {
+        raidBanner.classList.add("hidden");
+      }
+
+      // Rumor nocturno de la familia
+      const rumor = FAMILY_RUMORS_POOL[(GameState.day - 1) % FAMILY_RUMORS_POOL.length];
+      document.getElementById("family-rumor-box").textContent = `"${rumor}"`;
+
+      document.getElementById("chk-heat").checked = GameState.rubles >= 35;
+      document.getElementById("chk-food").checked = GameState.rubles >= 50;
+      document.getElementById("chk-meds").checked = GameState.familyStatus !== "ESTABLE" && GameState.rubles >= 70;
+
+      renderEvidenceArchive();
+      switchAptTab("family");
+      updateMarketUI();
+      recalculateEconomy();
+
+      document.getElementById("economy-modal").classList.remove("hidden");
+    }
+
+    function updateMarketUI() {
+      document.getElementById("market-inv-yodo").textContent = `${GameState.yodoPills} Pastilla${GameState.yodoPills === 1 ? '' : 's'} Yodo`;
+      document.getElementById("market-inv-coffee").textContent = GameState.hasCoffeeThermos ? "Termo Listo" : "Sin Termo Café";
+      document.getElementById("market-suspicion-val").textContent = `${GameState.partySuspicion}%`;
+
+      const btnYodo = document.getElementById("btn-buy-yodo");
+      const btnCoffee = document.getElementById("btn-buy-coffee");
+      const btnGift = document.getElementById("btn-buy-bribe-gift");
+
+      btnYodo.disabled = GameState.rubles < 25;
+      btnCoffee.disabled = GameState.rubles < 20 || GameState.hasCoffeeThermos;
+      btnCoffee.textContent = GameState.hasCoffeeThermos ? "TERMO PREPARADO ✔" : "PREPARAR TERMO";
+      btnGift.disabled = GameState.rubles < 35 || GameState.partySuspicion <= 0;
+    }
+
+    function buyBlackMarketItem(itemType) {
+      if (itemType === "YODO" && GameState.rubles >= 25) {
+        GameState.rubles -= 25;
+        GameState.yodoPills++;
+        SoundFX.playCoinClink();
+      } else if (itemType === "COFFEE" && GameState.rubles >= 20 && !GameState.hasCoffeeThermos) {
+        GameState.rubles -= 20;
+        GameState.hasCoffeeThermos = true;
+        SoundFX.playCoinClink();
+      } else if (itemType === "GIFT" && GameState.rubles >= 35 && GameState.partySuspicion > 0) {
+        GameState.rubles -= 35;
+        GameState.partySuspicion = Math.max(0, GameState.partySuspicion - 18);
+        GameState.giftSentTonight = true;
+        SoundFX.playCoinClink();
+      }
+      updateHUD();
+      updateMarketUI();
+      recalculateEconomy();
+    }
+
+    function recalculateEconomy() {
+      const heat = document.getElementById("chk-heat").checked;
+      const food = document.getElementById("chk-food").checked;
+      const meds = document.getElementById("chk-meds").checked;
+
+      const totalCost = 20 + (heat ? 15 : 0) + (food ? 15 : 0) + (meds ? 20 : 0);
+      const remaining = GameState.rubles - totalCost;
+
+      document.getElementById("econ-available").textContent = `${GameState.rubles} RUB`;
+      const remEl = document.getElementById("econ-remaining");
+      remEl.textContent = `${remaining} RUB`;
+
+      const warnEl = document.getElementById("econ-warning-msg");
+      const confirmBtn = document.getElementById("btn-confirm-economy");
+
+      if (remaining < 0) {
+        remEl.style.color = "#9e231b";
+        warnEl.classList.remove("hidden");
+        confirmBtn.disabled = true;
+      } else {
+        remEl.style.color = "#1e6b34";
+        warnEl.classList.add("hidden");
+        confirmBtn.disabled = false;
+      }
+
+      const moraleBadge = document.getElementById("econ-morale-badge");
+      const perkEl = document.getElementById("econ-family-perk");
+      if (heat && food) {
+        moraleBadge.textContent = "MORAL ALTA";
+        moraleBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-[#2c5e3b] text-white";
+        perkEl.textContent = "+1 Café Casero";
+      } else if (heat || food) {
+        moraleBadge.textContent = "MORAL MEDIA";
+        moraleBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-[#e59400] text-black";
+        perkEl.textContent = "Sin bonificación";
+      } else {
+        moraleBadge.textContent = "MORAL CRÍTICA";
+        moraleBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-[#9e231b] text-white";
+        perkEl.textContent = "Riesgo de enfermedad";
+      }
+
+      const statusEl = document.getElementById("econ-family-status");
+      statusEl.textContent = meds ? "ESTABLE" : GameState.familyStatus;
+      statusEl.style.color = (meds || GameState.familyStatus === "ESTABLE") ? "#1e6b34" : "#9e231b";
+
+      updateMarketUI();
+    }
+
+    function confirmNightEconomy() {
+      const heat = document.getElementById("chk-heat").checked;
+      const food = document.getElementById("chk-food").checked;
+      const meds = document.getElementById("chk-meds").checked;
+
+      const totalCost = 20 + (heat ? 15 : 0) + (food ? 15 : 0) + (meds ? 20 : 0);
+      if (GameState.rubles < totalCost) return;
+
+      GameState.rubles -= totalCost;
+
+      GameState.daysWithoutHeat = heat ? 0 : GameState.daysWithoutHeat + 1;
+      GameState.daysWithoutFood = food ? 0 : GameState.daysWithoutFood + 1;
+
+      if (meds) {
+        GameState.familyStatus = "ESTABLE";
+        GameState.daysWithoutHeat = 0;
+        GameState.daysWithoutFood = 0;
+      } else if (GameState.daysWithoutHeat >= 2 || GameState.daysWithoutFood >= 2) {
+        GameState.familyStatus = "ENFERMA";
+      }
+
+      if (GameState.daysWithoutHeat >= 3 || GameState.daysWithoutFood >= 3) {
+        document.getElementById("economy-modal").classList.add("hidden");
+        triggerGameOver(
+          "TRAGEDIA EN EL DEPARTAMENTO 4B",
+          "Tu familia no sobrevivió a la falta prolongada de calefacción y raciones en Svetlogorsk."
+        );
+        return;
+      }
+
+      // Bono matutino si la familia tiene calefacción y comida
+      if (heat && food) {
+        GameState.hasCoffeeThermos = true;
+      }
+
+      SoundFX.playPhysicalStamp();
+      document.getElementById("economy-modal").classList.add("hidden");
+      startDay(GameState.day + 1);
+    }
+
+    function triggerGameOver(title, subtitle) {
+      SoundFX.stopPhoneRing();
+      if (GameState.phoneTimer) {
+        clearTimeout(GameState.phoneTimer);
+        GameState.phoneTimer = null;
+      }
+
+      document.getElementById("go-title").textContent = title;
+      document.getElementById("go-subtitle").textContent = subtitle;
+      document.getElementById("go-body").innerHTML = `
+        <div class="flex justify-between border-b border-[#2b2d2b] pb-1">
+          <span class="text-[#a8a296]">DÍAS SOBREVIVIDOS:</span>
+          <strong class="text-[#e59400]">${GameState.day} DÍAS</strong>
+        </div>
+        <div class="flex justify-between border-b border-[#2b2d2b] pb-1">
+          <span class="text-[#a8a296]">TRABAJADORES PROCESADOS:</span>
+          <strong class="text-[#33ff66]">${GameState.totalProcessed}</strong>
+        </div>
+        <div class="flex justify-between border-b border-[#2b2d2b] pb-1">
+          <span class="text-[#a8a296]">FONDOS FINALES:</span>
+          <strong>${GameState.rubles} RUB</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#a8a296]">EVIDENCIAS ARCHIVADAS:</span>
+          <strong class="text-[#38bdf8]">${GameState.collectedNotes.length} / ${FORGOTTEN_NOTES_POOL.length}</strong>
+        </div>
+      `;
+      document.getElementById("gameover-modal").classList.remove("hidden");
+    }
+
+    function resetAndStartGame() {
+      SoundFX.init();
+      SoundFX.playPhysicalStamp();
+
+      GameState.day = 1;
+      GameState.workerIndex = 0;
+      GameState.workersPerDay = 6;
+      GameState.totalProcessed = 0;
+      GameState.rubles = 55;
+      GameState.prevDayRubles = 55;
+      GameState.dailyEarnings = 0;
+      GameState.dailyFines = 0;
+      GameState.reactorInstability = 10;
+      GameState.partySuspicion = 0;
+      GameState.allowedSectors = ["A", "B", "C", "D"];
+      GameState.radiationLimit = 50;
+      GameState.currentDailyOrder = DAILY_ORDERS_POOL[0];
+      GameState.vipImmunityName = null;
+      GameState.currentWorker = null;
+      GameState.selectedInk = "APPROVE";
+      GameState.isTransitioning = false;
+      GameState.interrogatedCurrent = false;
+      GameState.dayUvForgerySpawned = false;
+      GameState.uvActive = false;
+      GameState.activeNote = null;
+      GameState.collectedNotes = [];
+      GameState.yodoPills = 0;
+      GameState.hasCoffeeThermos = false;
+      GameState.giftSentTonight = false;
+      GameState.daysWithoutHeat = 0;
+      GameState.daysWithoutFood = 0;
+      GameState.familyStatus = "ESTABLE";
+      GameState.familyMorale = "ALTA";
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("gameover-modal").classList.add("hidden");
+      document.getElementById("economy-modal").classList.add("hidden");
+
+      startDay(1);
+    }
+
+    /* =========================================================================
+       INICIALIZACIÓN DE EVENTOS DE INTERFAZ
+       ========================================================================= */
+    document.getElementById("btn-start-game").addEventListener("click", resetAndStartGame);
+    document.getElementById("btn-restart-game").addEventListener("click", resetAndStartGame);
+
+    document.getElementById("btn-close-newspaper").addEventListener("click", () => {
+      SoundFX.playPhysicalStamp();
+      document.getElementById("newspaper-modal").classList.add("hidden");
+    });
+
+    document.getElementById("btn-scan-geiger").addEventListener("click", scanGeiger);
+    document.getElementById("btn-interrogate").addEventListener("click", interrogateWorker);
+    document.getElementById("btn-answer-phone").addEventListener("click", answerPhoneCall);
+    document.getElementById("btn-decon").addEventListener("click", () => resolveDecision("DECON"));
+    document.getElementById("btn-confirm-economy").addEventListener("click", confirmNightEconomy);
+    document.getElementById("btn-audio-toggle").addEventListener("click", () => SoundFX.toggle());
+  </script>
+</body>
+</html>
